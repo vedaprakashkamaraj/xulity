@@ -1,0 +1,74 @@
+#!/bin/sh
+# Lightweight install/uninstall regression check. No external test framework.
+#   sh tests/verify_install.sh
+# Exercises the per-user installer in an isolated HOME/PREFIX and checks the
+# catalog, launchers, app-menu entry, manifest, PATH cleanup and idempotency.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT INT TERM
+pass() { printf 'PASS %s\n' "$*"; }
+fail() { printf 'FAIL %s\n' "$*" >&2; exit 1; }
+assert_file() { [ -f "$1" ] || fail "missing file: $1"; pass "file $1"; }
+assert_absent() { [ ! -e "$1" ] || fail "unexpected path: $1"; pass "absent $1"; }
+
+cd "$root"
+python3 -m py_compile xutil.py gui_entry.py build-onefile.py
+python3 xutil.py --check >/dev/null
+python3 dist/xutil.py --check >/dev/null
+pass 'Python syntax and both catalogs'
+
+for script in install.sh uninstall.sh get.sh packaging/build_packages.sh packaging/cleanup.sh; do
+    sh -n "$script"
+done
+pass 'shell syntax'
+
+if command -v pwsh >/dev/null 2>&1; then
+    pwsh -NoProfile -Command '$ErrorActionPreference="Stop"; foreach ($f in @("install.ps1","get.ps1")) { $errs=$null; [System.Management.Automation.Language.Parser]::ParseFile($f,[ref]$null,[ref]$errs) | Out-Null; if ($errs.Count) { $errs | ForEach-Object { $_.ToString() }; exit 1 } }' || fail 'PowerShell parse check'
+    pass 'PowerShell syntax'
+else
+    printf 'SKIP PowerShell parse check (pwsh unavailable)\n'
+fi
+
+home="$tmp/home"
+prefix="$tmp/prefix"
+mkdir -p "$home"
+HOME="$home" PREFIX="$prefix" sh ./install.sh --no-deps >"$tmp/install.log"
+assert_file "$prefix/bin/xutil"
+assert_file "$prefix/bin/xutil-uninstall"
+assert_file "$prefix/share/applications/xutil.desktop"
+assert_file "$prefix/share/icons/hicolor/256x256/apps/xutil.png"
+assert_file "$prefix/share/xutil/.xutil-install"
+"$prefix/bin/xutil" --check >/dev/null
+pass 'installed launcher runs the catalog check'
+grep -q "Exec=$prefix/bin/xutil --gui" "$prefix/share/applications/xutil.desktop" || fail 'desktop Exec is wrong'
+pass 'desktop launcher entry'
+grep -q '# xutil PATH' "$home/.profile" || fail 'PATH entry was not added'
+pass 'user PATH entry'
+
+# Installing again must not duplicate the PATH entry or lose files.
+HOME="$home" PREFIX="$prefix" sh ./install.sh --no-deps >"$tmp/reinstall.log"
+[ "$(grep -c '# xutil PATH' "$home/.profile")" = 2 ] || fail 'PATH entry duplicated on reinstall'
+pass 'reinstall is idempotent'
+
+# A broken catalog must abort before anything is installed.
+broken="$tmp/broken"
+mkdir -p "$broken"
+cp xutil.py xutil_icons.py install.sh uninstall.sh VERSION "$broken/"
+cp -R tabs assets "$broken/"
+rm "$broken/tabs/tabs.toml"
+if HOME="$tmp/broken-home" PREFIX="$tmp/broken-prefix" sh "$broken/install.sh" --no-deps >"$tmp/broken.log" 2>&1; then
+    fail 'installer accepted a broken catalog'
+fi
+assert_absent "$tmp/broken-prefix/share/xutil"
+pass 'broken catalog is rejected without installing'
+
+HOME="$home" "$prefix/bin/xutil-uninstall" >"$tmp/uninstall.log"
+assert_absent "$prefix/bin/xutil"
+assert_absent "$prefix/bin/xutil-uninstall"
+assert_absent "$prefix/share/applications/xutil.desktop"
+assert_absent "$prefix/share/xutil"
+[ "$(grep -c '# xutil PATH' "$home/.profile" || true)" = 0 ] || fail 'PATH entry survived uninstall'
+pass 'uninstall removed all installed paths'
+
+printf 'All install checks passed.\n'

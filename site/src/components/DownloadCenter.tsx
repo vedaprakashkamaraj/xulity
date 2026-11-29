@@ -22,6 +22,23 @@ import { formatDate, formatSize, type ReleasesResponse, type ReleaseAsset } from
 
 const icons = { windows: Monitor, linux: Terminal, macos: Apple };
 
+const rawBase = `https://raw.githubusercontent.com/${site.repository.owner}/${site.repository.repo}/${site.repository.branch}`;
+
+type LinuxFormat = "deb" | "rpm" | "appimage";
+const linuxFormats: { id: LinuxFormat; label: string; extension: string; center: string }[] = [
+  { id: "deb", label: "Debian / Ubuntu", extension: ".deb", center: "your software center" },
+  { id: "rpm", label: "Fedora / RHEL", extension: ".rpm", center: "your software center" },
+  { id: "appimage", label: "Any Linux desktop", extension: ".AppImage", center: "your app launcher" },
+];
+
+function detectLinuxFormat(): LinuxFormat {
+  if (typeof navigator === "undefined") return "appimage";
+  const ua = navigator.userAgent.toLowerCase();
+  if (/ubuntu|debian|linux mint|pop!_os|zorin|elementary/.test(ua)) return "deb";
+  if (/fedora|rhel|centos|rocky|alma/.test(ua)) return "rpm";
+  return "appimage";
+}
+
 function detectPlatform(): Platform {
   if (typeof navigator === "undefined") return "windows";
   const ua = `${navigator.userAgent} ${(navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ?? ""}`;
@@ -30,7 +47,7 @@ function detectPlatform(): Platform {
   return "windows";
 }
 
-function AssetCard({ asset, copied, onCopy }: { asset: ReleaseAsset; copied: boolean; onCopy: () => void }) {
+function AssetCard({ asset, copied, onCopy, recommended }: { asset: ReleaseAsset; copied: boolean; onCopy: () => void; recommended?: boolean }) {
   return (
     <motion.article
       layout
@@ -44,6 +61,7 @@ function AssetCard({ asset, copied, onCopy }: { asset: ReleaseAsset; copied: boo
           <div className="flex items-center gap-2">
             <Package size={15} className="shrink-0 text-muted" />
             <h4 className="mono truncate text-sm font-medium text-fg">{asset.name}</h4>
+            {recommended && <span className="rounded-sm bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-ink">Recommended</span>}
           </div>
           <p className="mt-1.5 text-xs text-muted">
             {asset.kind} · {formatSize(asset.size)} · {asset.download_count.toLocaleString()} downloads
@@ -69,12 +87,28 @@ function AssetCard({ asset, copied, onCopy }: { asset: ReleaseAsset; copied: boo
   );
 }
 
+function CommandCard({ title, command, note, copied, onCopy }: { title: string; command: string; note: string; copied: boolean; onCopy: () => void }) {
+  return (
+    <div className="rounded-md border border-line bg-panel p-5">
+      <p className="eyebrow">{title}</p>
+      <div className="flex items-center gap-2 rounded-lg border border-line bg-transparent px-3 py-2">
+        <code className="mono min-w-0 flex-1 truncate text-[12px] text-fg" title={command}>{command}</code>
+        <button type="button" onClick={onCopy} className="text-muted transition-colors hover:text-fg" aria-label="Copy command">
+          {copied ? <Check size={14} className="text-fg" /> : <Copy size={14} />}
+        </button>
+      </div>
+      <p className="mt-2 text-xs leading-5 text-muted">{note}</p>
+    </div>
+  );
+}
+
 export default function DownloadCenter() {
   const [data, setData] = useState<ReleasesResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [platform, setPlatform] = useState<Platform>("windows");
   const [detected, setDetected] = useState<Platform | null>(null);
+  const [linuxFormat, setLinuxFormat] = useState<LinuxFormat>("appimage");
   const [copied, setCopied] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -95,16 +129,22 @@ export default function DownloadCenter() {
     const found = detectPlatform();
     setDetected(found);
     setPlatform(found);
+    setLinuxFormat(detectLinuxFormat());
     void load();
 
     const hash = window.location.hash.replace("#", "");
     if (hash === "windows" || hash === "linux" || hash === "macos") setPlatform(hash);
   }, [load]);
 
-  const assets = useMemo(
-    () => (data?.assets ?? []).filter((a) => a.platform === platform && a.kind !== "Checksum"),
-    [data, platform],
-  );
+  const format = linuxFormats.find((f) => f.id === linuxFormat) ?? linuxFormats[2];
+  const assets = useMemo(() => {
+    const matching = (data?.assets ?? []).filter((a) => a.platform === platform && a.kind !== "Checksum");
+    if (platform !== "linux") return matching;
+    const preferred = format.extension.toLowerCase();
+    return [...matching].sort(
+      (a, b) => Number(b.name.toLowerCase().endsWith(preferred)) - Number(a.name.toLowerCase().endsWith(preferred)),
+    );
+  }, [data, platform, format.extension]);
   const checksums = useMemo(() => (data?.assets ?? []).filter((a) => a.kind === "Checksum"), [data]);
 
   const copy = async (value: string, id: string) => {
@@ -150,6 +190,49 @@ export default function DownloadCenter() {
             );
           })}
         </div>
+
+        {platform === "windows" && (
+          <div className="mt-6">
+            <CommandCard
+              title="Install with PowerShell"
+              command={`irm ${rawBase}/get.ps1 | iex`}
+              note="Copies X Utility to %LOCALAPPDATA%, installs Python if needed, and adds Start Menu, desktop and Uninstall shortcuts."
+              copied={copied === "bootstrap-ps"}
+              onCopy={() => void copy(`irm ${rawBase}/get.ps1 | iex`, "bootstrap-ps")}
+            />
+          </div>
+        )}
+
+        {platform === "linux" && (
+          <div className="mt-6 space-y-4">
+            <div className="card">
+              <p className="eyebrow">Choose your package format</p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Linux package format">
+                {linuxFormats.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setLinuxFormat(option.id)}
+                    className={`rounded-md border px-3 py-2 text-xs transition-colors ${format.id === option.id ? "border-line bg-accent text-accent-ink" : "border-line text-muted hover:text-fg"}`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-4 text-sm leading-6 text-muted">
+                Download the <span className="mono text-fg">{format.extension}</span> file below, then open it with {format.center}.
+                Dependencies and the application launcher are handled by the package.
+              </p>
+            </div>
+            <CommandCard
+              title="Prefer a one-line install?"
+              command={`curl -fsSL ${rawBase}/get.sh | sh`}
+              note="Installs to ~/.local with an app-menu entry and a xutil-uninstall command. No root needed unless a system dependency is missing."
+              copied={copied === "bootstrap-sh"}
+              onCopy={() => void copy(`curl -fsSL ${rawBase}/get.sh | sh`, "bootstrap-sh")}
+            />
+          </div>
+        )}
 
         <div className="mt-6">
           <AnimatePresence mode="wait">
@@ -203,6 +286,7 @@ export default function DownloadCenter() {
                       asset={asset}
                       copied={copied === String(asset.id)}
                       onCopy={() => void copy(asset.checksum ?? "", String(asset.id))}
+                      recommended={platform === "linux" && asset.name.toLowerCase().endsWith(format.extension.toLowerCase())}
                     />
                   ))}
                 </AnimatePresence>
