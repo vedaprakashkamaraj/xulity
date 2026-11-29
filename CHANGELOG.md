@@ -4,6 +4,10 @@ All notable changes to X Utility are documented here. The format is based on Kee
 
 ## [Unreleased]
 
+- Nothing yet.
+
+## [0.1.1] - 2026-11-29
+
 ### Added
 
 - One-line PowerShell and shell installers with real repository URLs, dependency checks, progress messages, app-menu entries and manifest-based uninstall.
