@@ -11,6 +11,10 @@ out="${OUT:-$here/packages}"
 version=$(head -1 "$here/VERSION" 2>/dev/null || printf '0.1.0')
 appimage_binary="${APPIMAGE_BINARY:-}"
 appimagetool="${APPIMAGETOOL:-}"
+# Accept a relative tool path (e.g. ./appimagetool in CI) without relying on PATH.
+if [ -n "$appimagetool" ] && ! command -v "$appimagetool" >/dev/null 2>&1 && [ -x "$appimagetool" ]; then
+    appimagetool="$(pwd)/$appimagetool"
+fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT INT TERM
 mkdir -p "$out"

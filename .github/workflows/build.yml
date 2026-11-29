@@ -77,7 +77,7 @@ jobs:
           mkdir -p packages
           OUT=packages \
             APPIMAGE_BINARY=out/xutil-Linux-app \
-            APPIMAGETOOL=appimagetool \
+            APPIMAGETOOL=./appimagetool \
             sh packaging/build_packages.sh
       - uses: actions/upload-artifact@v4
         with:
