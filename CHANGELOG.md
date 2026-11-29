@@ -4,7 +4,9 @@ All notable changes to X Utility are documented here. The format is based on Kee
 
 ## [Unreleased]
 
-- Nothing yet.
+### Fixed
+
+- GUI icon tiles no longer render blank: pixel sizes that have no generated variant now fall back to the closest available icon size.
 
 ## [0.1.1] - 2026-11-29
 

@@ -18,6 +18,31 @@ python3 xutil.py --check >/dev/null
 python3 dist/xutil.py --check >/dev/null
 pass 'Python syntax and both catalogs'
 
+# Every pixel size used by the GUI must map to a generated icon variant;
+# otherwise tiles render as empty squares.
+python3 - <<'PY'
+import re
+import sys
+from pathlib import Path
+sys.path.insert(0, '.')
+from xutil_icons import ICONS
+src = Path('xutil.py').read_text(encoding='utf-8')
+sizes = set()
+for pattern in (r'\bicon\([^,\n]+,\s*(\d+)\s*\)',
+                r'\btile\([^,\n]+,[^,\n]+,[^,\n]+,\s*(\d+)\s*,'):
+    sizes.update(int(n) for n in re.findall(pattern, src))
+def suffix(n):
+    if n <= 16: return '.16'
+    if n <= 22: return '.22'
+    if n <= 32: return '.32'
+    return ''
+for n in sorted(sizes):
+    s = suffix(n)
+    if not any(k.endswith(s) for k in ICONS):
+        raise SystemExit('no icon variant for size %d (%s)' % (n, s))
+PY
+pass 'GUI icon sizes resolve'
+
 for script in install.sh uninstall.sh get.sh packaging/build_packages.sh packaging/cleanup.sh; do
     sh -n "$script"
 done

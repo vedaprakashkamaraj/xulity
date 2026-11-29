@@ -4443,13 +4443,34 @@ def run_gui(tabs, args):
         return THEMES[S["theme"]][k]
 
     def icon(key, size=32):
-        suffix = "" if size == 64 else f".{size}"
-        k = key if (key + suffix) in ICONS else "box"
-        if (k + suffix) not in ICONS:
-            return None
-        if (k, size) not in cache:
-            cache[(k, size)] = tk.PhotoImage(data=base64.b64decode(ICONS[k + suffix]))
-        return cache[(k, size)]
+        # Icons are generated only in a few raster sizes.  Callers use a
+        # mix of exact variant names ("16", "d16") and pixel sizes, so pick
+        # the closest available variant instead of silently returning None.
+        if isinstance(size, str):
+            suffix = "." + size
+            k = key if (key + suffix) in ICONS else "box"
+            if (k + suffix) not in ICONS:
+                return None
+        else:
+            if size <= 16:
+                suffix = ".16"
+            elif size <= 22:
+                suffix = ".22"
+            elif size <= 32:
+                suffix = ".32"
+            else:
+                suffix = ""
+            k = key if (key + suffix) in ICONS else "box"
+            if (k + suffix) not in ICONS:
+                for candidate in (".32", ".22", "", ".16"):
+                    if k + candidate in ICONS:
+                        suffix = candidate
+                        break
+                else:
+                    return None
+        if (k, suffix) not in cache:
+            cache[(k, suffix)] = tk.PhotoImage(data=base64.b64decode(ICONS[k + suffix]))
+        return cache[(k, suffix)]
 
     def icon_key(n):
         return ICON_FOR.get(n.name.lower(), "folder" if n.kind == "dir" else "box")
@@ -5085,7 +5106,7 @@ def run_gui(tabs, args):
     # ───────────── cards ─────────────
     def make_card(parent, n):
         card = tk.Frame(parent, bg=C("surface"), highlightthickness=1, highlightbackground=C("border"), highlightcolor=C("border"), cursor="")
-        t = tile(card, icon_key(n), 48, 28, C("surface"))
+        t = tile(card, icon_key(n), 48, 32, C("surface"))
         t.is_tile = True
         t.pack(side="left", padx=(12, 10), pady=12, anchor="n")
         card.check = tk.Canvas(card, width=20, height=20, bg=C("surface"), highlightthickness=0, bd=0, cursor="")
