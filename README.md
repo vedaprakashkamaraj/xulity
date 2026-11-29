@@ -65,11 +65,25 @@ Review anything with `p` (preview) or `--dry-run` first. Scripts that change the
 `python3 build-onefile.py out.py` bundles `xutil.py` and all of `tabs/` into one self-contained file. It unpacks the catalog to a temp folder on start and deletes it on exit. Edit the files under `tabs/`, then rebuild.
 
 ## Install (recommended)
+One-line install from a fresh machine:
+```
+Windows (PowerShell):  irm https://raw.githubusercontent.com/vedaprakashkamaraj/xulity/main/get.ps1 | iex
+Linux/macOS:           curl -fsSL https://raw.githubusercontent.com/vedaprakashkamaraj/xulity/main/get.sh | sh
+```
+Or from a downloaded copy of this repository:
 ```
 Linux/macOS:  ./install.sh --run      (or: make install)      uninstall: ./install.sh --uninstall
 Windows:      .\install.ps1 -Run                              uninstall: .\install.ps1 -Uninstall
 ```
-Installs per user (no root, except to fetch missing Python/tkinter), adds an app-menu entry with the xutil icon, and a `xutil` command.
+Installs per user (no root, except to fetch missing Python/tkinter), adds an app-menu entry with the xutil icon, and a `xutil` command. Both scripts show numbered progress, validate the catalog before touching anything, roll back on failure, and keep a small install record for a clean uninstall. Windows adds Start Menu, desktop and *Uninstall X Utility* shortcuts; Linux adds a `xutil-uninstall` command. To skip automatic dependency installation, use `./install.sh --no-deps`.
+
+## Linux packages
+GitHub Releases also publish desktop-friendly packages:
+- Debian / Ubuntu / derivatives: open the `.deb` in your software center, or `sudo apt install ./xutil_*.deb`.
+- Fedora / RHEL / derivatives: open the `.rpm` in your software center, or `sudo dnf install ./xutil-*.rpm`.
+- Other distributions: `chmod +x xutil-*.AppImage && ./xutil-*.AppImage` (nothing is installed).
+
+All three include an application launcher, the icon, and a dependency on Python 3 with tkinter. Remove a DEB/RPM through your package manager; an AppImage is removed by deleting the file.
 
 ## Install from inside xutil
 Open the window and click **Install xutil** in the sidebar (or press `i`): choose *Just for me* or *All users* (asks for your password on Linux/macOS, needs Administrator on Windows). Progress shows in the log. The same thing from a terminal, with no installer script needed, also from the single-file `dist/xutil.py`:
@@ -88,20 +102,21 @@ macOS installs use `tabs/applications-setup/brew-install.sh` (needs Homebrew fro
 macOS and Windows entries were written from the Homebrew / winget / Chocolatey package names and were **not executed** here (Linux build host); Linux entries and the engine were.
 
 ## Windows quick start
-1. Unzip, open PowerShell in the folder, run: `powershell -ExecutionPolicy Bypass -File .\install.ps1 -Run` (installs Python 3.12 with winget if you have none).
-2. Open **xutil** from the Start Menu. For tasks that need Administrator, right-click it > Run as administrator, or use *Relaunch as Admin* in the sidebar.
+1. In PowerShell, run `irm https://raw.githubusercontent.com/vedaprakashkamaraj/xulity/main/get.ps1 | iex`, or unzip and run `powershell -ExecutionPolicy Bypass -File .\install.ps1 -Run`. Python 3.11+ with tkinter is installed automatically via winget (with the signed official installer as a fallback).
+2. Open **X Utility** from the Start Menu or desktop. For tasks that need Administrator, right-click it > Run as administrator, or use *Relaunch as Admin* in the sidebar.
 3. No install: `py -3 xutil.py --gui`.
+4. Uninstall: *Start Menu → Uninstall X Utility*, or run `powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall`.
 Notes: WhatsApp installs from the Microsoft Store (winget no longer carries it). *Microsoft Word* installs Microsoft 365 (needs your license). *Microsoft Word 2013* runs your own Office 2013 setup.exe/ISO (xutil never downloads or activates Office).
 
 ## Window app (Omarchy-style)
 `xutil --gui` (the default when you start it from the menu): dark, keyboard-first, with a brand icon on every app.
 - Sidebar tabs, a Walker-style search box that searches every tab, card grid grouped by category, detail panel with the script source, a queue/log window with per-task status and an input line for prompts.
 - Install animation: while tasks run you get a spinning ring around the app icon, a smooth progress bar with a shimmer, a per-task queue with animated check marks, a timer, and a success or error finish. The log is under "Details" (click *hide* to collapse it).
-- 8 themes: Omarchy (default on Omarchy — reads the active desktop theme at startup), Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Matte Black. Click the theme box (right-click = previous) or press `t`. Remembered in `~/.config/xutil/gui.json`; `--gui-theme NAME` overrides.
+- 9 themes: Aether (default), Omarchy (default on Omarchy — reads the active desktop theme at startup), Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Matte Black. Click the theme box (right-click = previous) or press `t`. Remembered in `~/.config/xutil/gui.json`; `--gui-theme NAME` overrides.
 - Keys: arrows move, `Space` select, `Enter` run highlighted, `Ctrl+Enter` run selected, `/` or `Ctrl+K` search, `Esc` clear, `[` `]` or `1-4` switch tab, `t` theme.
-- Fonts: uses JetBrainsMono Nerd Font / JetBrains Mono / Cascadia / DejaVu Sans Mono, whichever exists.
+- Fonts: headings and labels prefer Inter / Segoe UI / SF Pro Text / Roboto / Noto Sans; the log and script preview use JetBrainsMono Nerd Font / JetBrains Mono / Cascadia / DejaVu Sans Mono, whichever exists. Below 1040px wide the detail panel folds away to leave room for the card grid.
 - Needs tkinter: Fedora `sudo dnf install python3-tkinter`, Debian/Ubuntu `sudo apt install python3-tk`, Arch `sudo pacman -S tk` (install.sh does this for you).
 
 Icons: brand logos come from the `simple-icons` npm package (CC0) and the rest are original line icons, stored in `xutil_icons.py`. To change them edit `tools/make_icons.py` and re-run it (needs `rsvg-convert`). Map an app to an icon in `ICON_FOR` inside `xutil.py`.
 
-Ready-made apps: push `xutil.py`, `xutil_icons.py`, `gui_entry.py` and `.github/workflows/build.yml` to GitHub (use the single-file build from `make onefile`, which already contains the icons), then run the **build** workflow in the Actions tab. It produces `xutil-Windows-app.exe`, `xutil-Linux-app` and terminal versions, no Python needed.
+Ready-made apps: push the repository to GitHub and run the **build** workflow in the Actions tab (also runs on `v*` tags). It first regenerates the single-file build so the catalog and icons are embedded, then produces `xutil-Windows-*.exe`, `xutil-Linux-*` and terminal versions, plus `xutil*.deb`, `xutil*.rpm` and `xutil*.AppImage` for Linux. A single `SHA256SUMS` file is published with every release. The Linux packages declare Python 3 and tkinter as dependencies and install the launcher and app-menu entry system-wide; the per-user scripts above install to `~/.local` instead.

@@ -4,7 +4,19 @@ All notable changes to X Utility are documented here. The format is based on Kee
 
 ## [Unreleased]
 
-- Nothing yet.
+### Added
+
+- One-line PowerShell and shell installers with real repository URLs, dependency checks, progress messages, app-menu entries and manifest-based uninstall.
+- DEB, RPM and AppImage release packages built from the embedded single-file catalog, with a single published `SHA256SUMS`.
+- Automated install/uninstall regression checks for Linux and a simulated Windows environment.
+
+### Changed
+
+- Linux installer now validates the catalog before installing, is idempotent, and ships a `xutil-uninstall` command.
+- Windows installer now finds or installs Python with tkinter, creates Start Menu/desktop/Uninstall shortcuts, manages the user PATH, and rolls back on failure.
+- Download page recommends the right Linux package format and shows the one-line install command for the detected platform.
+- GUI uses a compact Aether default theme, interface typography and a detail panel that folds away on narrow windows.
+- Documentation and release instructions now match the published artifacts.
 
 ## [0.1.0] - 2026-11-25
 

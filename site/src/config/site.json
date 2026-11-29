@@ -69,23 +69,22 @@
     "checksumNames": ["sha256", "checksum", "checksums"],
     "instructions": {
       "windows": [
-        "Download the .exe or .msi installer and double-click it.",
-        "If SmartScreen warns you, choose More info, then Run anyway.",
-        "For the portable build, extract the .zip and run xutil.exe from the folder.",
-        "Right-click the app and choose Run as administrator for system-level tasks."
+        "Copy the PowerShell command above into a new terminal window.",
+        "It installs Python 3.11+ if needed, then copies X Utility to %LOCALAPPDATA%.",
+        "Open X Utility from the Start Menu or desktop; use the admin shortcut for system tasks.",
+        "Remove it any time from Start Menu → Uninstall X Utility."
       ],
       "linux": [
-        "Debian / Ubuntu: sudo apt install ./xutil.deb",
-        "Fedora / RHEL: sudo dnf install ./xutil.rpm",
-        "AppImage: chmod +x xutil.AppImage && ./xutil.AppImage",
-        "Arch: install from the AUR package or run python3 xutil.py from source.",
-        "Universal: python3 xutil.py --gui, or use the single-file dist/xutil.py."
+        "Debian / Ubuntu: open the .deb in your software center, or run sudo apt install ./xutil*.deb.",
+        "Fedora / RHEL: open the .rpm in your software center, or run sudo dnf install ./xutil*.rpm.",
+        "Other desktops: make the .AppImage executable and launch it; nothing is installed.",
+        "Prefer a per-user install? Use the one-line command above; it adds a xutil-uninstall command.",
+        "Every package adds an application launcher and pulls in Python 3 and tkinter."
       ],
       "macos": [
-        "Open the .dmg and drag X Utility to Applications.",
-        "For Apple Silicon and Intel builds, pick the matching asset on the release page.",
-        "If macOS blocks the app, open System Settings → Privacy & Security and choose Open Anyway.",
-        "Homebrew is required for the macOS software catalog."
+        "macOS packages are not published yet; run python3 xutil.py --gui from the source tree.",
+        "Homebrew is required for the macOS software catalog.",
+        "Watch the release page for a future .dmg build."
       ]
     }
   },

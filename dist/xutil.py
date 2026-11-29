@@ -4315,6 +4315,7 @@ def omarchy_palette():
 
 
 THEMES = {  # Modern dark palettes: bg / surface / surface2 / fg / dim / accent / good / bad / warn / border
+    "Aether":           dict(bg="#0b1020", surface="#131b2e", surface2="#1b2740", fg="#e6edf7", dim="#8b9bb4", accent="#5eead4", good="#7ee2a8", bad="#fb7185", warn="#fbbf6b", border="#253450"),
     "Tokyo Night":      dict(bg="#181925", surface="#22253a", surface2="#2d3149", fg="#c8d0f5", dim="#828bad", accent="#7aa2f7", good="#9ece6a", bad="#f7768e", warn="#e0af68", border="#353b57"),
     "Catppuccin":       dict(bg="#1b1b2b", surface="#252536", surface2="#313244", fg="#cdd6f4", dim="#9399b2", accent="#cba6f7", good="#a6e3a1", bad="#f38ba8", warn="#f9e2af", border="#3b3d52"),
     "Gruvbox":          dict(bg="#282828", surface="#32302f", surface2="#3c3836", fg="#ebdbb2", dim="#a89984", accent="#fabd2f", good="#b8bb26", bad="#fb4934", warn="#fe8019", border="#504945"),
@@ -4326,7 +4327,7 @@ THEMES = {  # Modern dark palettes: bg / surface / surface2 / fg / dim / accent 
 OMARCHY_THEME = omarchy_palette()
 if OMARCHY_THEME:
     THEMES["Omarchy"] = OMARCHY_THEME  # live colours from the active Omarchy theme
-DEFAULT_THEME = "Omarchy" if OMARCHY_THEME else "Tokyo Night"
+DEFAULT_THEME = "Omarchy" if OMARCHY_THEME else "Aether"
 FONT_PREF = ["JetBrainsMono Nerd Font", "JetBrainsMono NF", "JetBrains Mono", "CaskaydiaMono Nerd Font", "Cascadia Mono",
              "Cascadia Code", "Fira Code", "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "Courier New"]
 
@@ -4414,16 +4415,17 @@ def run_gui(tabs, args):
     admin = is_admin()
     env = gui_env(admin)
     root = tk.Tk()
-    root.title("xutil")
-    root.geometry("1320x820")
-    root.minsize(1000, 640)
+    root.title("X Utility")
+    root.geometry("1200x760")
+    root.minsize(920, 600)
 
     fams = set(tkfont.families(root))
     mono = next((f for f in FONT_PREF if f in fams), "TkFixedFont")
+    ui = next((f for f in ("Inter", "Segoe UI Variable Text", "Segoe UI", "SF Pro Text", "Roboto", "Noto Sans", "DejaVu Sans") if f in fams), mono)
     F = dict(
-        title=tkfont.Font(family=mono, size=19, weight="bold"), h=tkfont.Font(family=mono, size=13, weight="bold"),
-        body=tkfont.Font(family=mono, size=11), bold=tkfont.Font(family=mono, size=11, weight="bold"),
-        small=tkfont.Font(family=mono, size=10), tiny=tkfont.Font(family=mono, size=9), log=tkfont.Font(family=mono, size=11),
+        title=tkfont.Font(family=ui, size=18, weight="bold"), h=tkfont.Font(family=ui, size=12, weight="bold"),
+        body=tkfont.Font(family=ui, size=10), bold=tkfont.Font(family=ui, size=10, weight="bold"),
+        small=tkfont.Font(family=ui, size=9), tiny=tkfont.Font(family=ui, size=9), log=tkfont.Font(family=mono, size=10),
     )
 
     cfg = load_gui_cfg()
@@ -5083,15 +5085,15 @@ def run_gui(tabs, args):
     # ───────────── cards ─────────────
     def make_card(parent, n):
         card = tk.Frame(parent, bg=C("surface"), highlightthickness=1, highlightbackground=C("border"), highlightcolor=C("border"), cursor="")
-        t = tile(card, icon_key(n), 54, 32, C("surface"))
+        t = tile(card, icon_key(n), 48, 28, C("surface"))
         t.is_tile = True
-        t.pack(side="left", padx=(14, 12), pady=14, anchor="n")
+        t.pack(side="left", padx=(12, 10), pady=12, anchor="n")
         card.check = tk.Canvas(card, width=20, height=20, bg=C("surface"), highlightthickness=0, bd=0, cursor="")
         card.check.is_check = True
         if n.multi:
             card.check.pack(side="right", padx=(0, 14), pady=16, anchor="n")
         mid = tk.Frame(card, bg=C("surface"))
-        mid.pack(side="left", fill="both", expand=True, pady=(14, 12))
+        mid.pack(side="left", fill="both", expand=True, pady=(12, 10))
         ok = n.usable
         tk.Label(mid, text=n.name, font=F["bold"], bg=C("surface"), fg=C("fg") if ok else C("dim"), anchor="w").pack(fill="x")
         d = tk.Label(mid, text=n.base or n.desc, font=F["small"], bg=C("surface"), fg=C("dim") if ok else mix(C("dim"), C("surface"), .45), anchor="w", justify="left", wraplength=190)
@@ -5137,12 +5139,12 @@ def run_gui(tabs, args):
         cv = W["canvas"]
         width = max(cv.winfo_width(), 300)
         cv.itemconfigure(W["win"], width=width)
-        cols = max(1, (width - 20) // 330)
+        cols = max(1, (width - 12) // 286)
         for sec in W["secs"]:
             for c in range(8):
                 sec.grid_columnconfigure(c, weight=1 if c < cols else 0, uniform="c" if c < cols else "")
             for i, n in enumerate(sec.nodes):
-                cards[id(n)].grid(row=i // cols + 1, column=i % cols, sticky="nsew", padx=6, pady=6)
+                cards[id(n)].grid(row=i // cols + 1, column=i % cols, sticky="nsew", padx=5, pady=5)
                 cards[id(n)].desc.configure(wraplength=max(120, (width - 20) // cols - 150))
         cv.configure(scrollregion=cv.bbox("all"))
 
@@ -5231,6 +5233,21 @@ def run_gui(tabs, args):
         save_gui_cfg(cfg)
         build()
 
+    def adapt_layout(_=None):
+        """Keep the two-pane layout readable on smaller windows."""
+        if "detail" not in W or not W["detail"].winfo_exists():
+            return
+        width = root.winfo_width()
+        detail = W["detail"]
+        if width and width < 1040:
+            detail.grid_remove()
+        else:
+            detail.grid()
+        side = W.get("side")
+        if side is not None and side.winfo_exists():
+            side.configure(width=200 if width and width < 900 else 224)
+        root.after_idle(relayout)
+
     # ───────────── main layout ─────────────
     def build():
         old = W.get("app")
@@ -5247,11 +5264,12 @@ def run_gui(tabs, args):
         app.grid_rowconfigure(0, weight=1)
 
         # sidebar
-        side = tk.Frame(app, bg=C("side"), width=252)
+        side = tk.Frame(app, bg=C("side"), width=224)
+        W["side"] = side
         side.grid(row=0, column=0, rowspan=2, sticky="ns")
         side.pack_propagate(False)
         logo = tk.Frame(side, bg=C("side"))
-        logo.pack(fill="x", padx=18, pady=(22, 20))
+        logo.pack(fill="x", padx=16, pady=(18, 16))
         tk.Label(logo, image=icon("logo", 32), bg=C("side")).pack(side="left")
         lt = tk.Frame(logo, bg=C("side"))
         lt.pack(side="left", padx=10)
@@ -5281,7 +5299,7 @@ def run_gui(tabs, args):
         main = tk.Frame(app, bg=C("bg"))
         main.grid(row=0, column=1, sticky="nsew")
         top = tk.Frame(main, bg=C("bg"))
-        top.pack(fill="x", padx=26, pady=(22, 8))
+        top.pack(fill="x", padx=20, pady=(18, 8))
         tl = tk.Frame(top, bg=C("bg"))
         tl.pack(side="left")
         W["title"] = tk.Label(tl, text="", font=F["title"], bg=C("bg"), fg=C("fg"))
@@ -5328,7 +5346,7 @@ def run_gui(tabs, args):
         inner.bind("<Configure>", lambda e: cv.configure(scrollregion=cv.bbox("all")))
 
         # detail panel
-        W["detail"] = tk.Frame(app, bg=C("side"), width=368)
+        W["detail"] = tk.Frame(app, bg=C("side"), width=320)
         W["detail"].grid(row=0, column=2, sticky="ns")
         W["detail"].pack_propagate(False)
 
@@ -5350,6 +5368,7 @@ def run_gui(tabs, args):
         build_tabs()
         populate()
         refresh_actions()
+        adapt_layout()
 
     # ───────────── keyboard + wheel ─────────────
     def typing(e):
@@ -5395,6 +5414,7 @@ def run_gui(tabs, args):
             d = -1 if e.delta > 0 else 1
         cv.yview_scroll(d * 3, "units")
     root.bind("<Key>", on_key)
+    root.bind("<Configure>", adapt_layout)
     root.bind_all("<MouseWheel>", on_wheel)
     root.bind_all("<Button-4>", on_wheel)
     root.bind_all("<Button-5>", on_wheel)
