@@ -1376,6 +1376,18 @@ data = "os"
 values = ["windows"]
 
 [[data.entries]]
+name = "Z8085 Kit"
+description = "Intel 8085 toolkit: assemble, disassemble, run, and debug 8085 programs with a modern Qt/QML UI and CLI. Linux: builds from source and installs to ~/.local."
+script = "z8085kit-install.sh"
+task_list = "I MP"
+multi_select = false
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
 name = "PhotoCraft"
 description = "Open-source Photoshop-style image editor written in Rust (layers, masks, real PSD files). EARLY ALPHA. Installs the official GitHub release after verifying its SHA-256 checksum. Linux: AppImage in ~/.local, no root."
 script = "photocraft-install.sh"
