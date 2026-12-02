@@ -8,7 +8,7 @@
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
 out="${OUT:-$here/packages}"
-version=$(head -1 "$here/VERSION" 2>/dev/null || printf '0.1.0')
+version=$(head -1 "$here/VERSION" 2>/dev/null || printf '0.1.2')
 appimage_binary="${APPIMAGE_BINARY:-}"
 appimagetool="${APPIMAGETOOL:-}"
 # Accept a relative tool path (e.g. ./appimagetool in CI) without relying on PATH.

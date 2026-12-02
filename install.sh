@@ -180,7 +180,7 @@ if [ -n "$PATH_FILE" ] && ! grep -qF '# xutil PATH' "$PATH_FILE" 2>/dev/null; th
     ok "added $PREFIX/bin to $PATH_FILE"
 fi
 
-VERSION=$(head -1 "$here/VERSION" 2>/dev/null || printf '0.1.0')
+VERSION=$(head -1 "$here/VERSION" 2>/dev/null || printf '0.1.2')
 cat > "$MANIFEST" <<MANIFEST
 version=$VERSION
 prefix=$PREFIX

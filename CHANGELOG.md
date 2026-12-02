@@ -4,6 +4,12 @@ All notable changes to X Utility are documented here. The format is based on Kee
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-02
+
+### Added
+
+- Z8085 Kit installer in Applications Setup (Linux): clones, builds, and installs the Intel 8085 toolkit to `~/.local`.
+
 ### Fixed
 
 - GUI icon tiles no longer render blank: pixel sizes that have no generated variant now fall back to the closest available icon size.
