@@ -4,6 +4,15 @@ All notable changes to X Utility are documented here. The format is based on Kee
 
 ## [Unreleased]
 
+### Added
+
+- New **Email** category with open-source clients across platforms: Thunderbird, Betterbird, Mailspring, NeoMutt and Evolution.
+- Cross-platform open-source apps in Applications Setup: Signal and Element (Communication); Shotcut, MuseScore, Scribus, darktable, FreeCAD and QGIS (Open Source Apps); Bitwarden, Nextcloud, Joplin, Logseq, Syncthing, Transmission, Cryptomator, Calibre and Anki (Utilities); ONLYOFFICE Desktop Editors (Office & Productivity).
+
+### Changed
+
+- GUI: real brand tiles for the new apps (Signal, Element, Bitwarden, Joplin, Logseq, Nextcloud, Syncthing, Transmission, Anki, ONLYOFFICE, FreeCAD, QGIS) and a dedicated mail icon for the Email category.
+
 ## [0.1.2] - 2026-12-02
 
 ### Added

@@ -1084,6 +1084,214 @@ task_list = "MP"
 matches = true
 data = "os"
 values = ["darwin"]
+
+[[data.entries]]
+name = "Signal"
+description = "Private messenger with end-to-end encryption and calls. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["org.signal.Signal"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Signal"
+description = "Private messenger with end-to-end encryption and calls. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["OpenWhisperSystems.Signal", "signal", "signal"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Signal"
+description = "Private messenger with end-to-end encryption and calls. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:signal"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Element"
+description = "Matrix chat client with end-to-end encryption. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["im.riot.Riot"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Element"
+description = "Matrix chat client with end-to-end encryption. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Element.Element", "element", "element"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Element"
+description = "Matrix chat client with end-to-end encryption. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:element"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data]]
+name = "Email"
+
+[[data.entries]]
+name = "Thunderbird"
+description = "Open-source email, calendar and contacts client by Mozilla. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["org.mozilla.Thunderbird"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Thunderbird"
+description = "Open-source email, calendar and contacts client by Mozilla. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Mozilla.Thunderbird", "thunderbird", "thunderbird"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Thunderbird"
+description = "Open-source email, calendar and contacts client by Mozilla. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:thunderbird"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Betterbird"
+description = "Thunderbird fork with extra fixes and features. Linux: Flatpak from Flathub. No Homebrew cask on macOS (use the official DMG)."
+script = "flatpak-install.sh"
+args = ["eu.betterbird.Betterbird"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Betterbird"
+description = "Thunderbird fork with extra fixes and features. Linux: Flatpak from Flathub. No Homebrew cask on macOS (use the official DMG)."
+script = "app-install.ps1"
+args = ["Betterbird.Betterbird", "betterbird", "betterbird"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Mailspring"
+description = "Modern desktop email client with unified inbox, open-source core. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["com.getmailspring.Mailspring"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Mailspring"
+description = "Modern desktop email client with unified inbox, open-source core. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Foundry376.Mailspring", "mailspring", "mailspring"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Mailspring"
+description = "Modern desktop email client with unified inbox, open-source core. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:mailspring"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "NeoMutt"
+description = "Terminal email client with threading, PGP and IMAP. Linux: distro package. No native Windows build (use WSL)."
+script = "app-install.sh"
+args = ["neomutt"]
+task_list = "I MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "NeoMutt"
+description = "Terminal email client with threading, PGP and IMAP. macOS: Homebrew. No native Windows build (use WSL)."
+script = "brew-install.sh"
+args = ["formula:neomutt"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Evolution"
+description = "GNOME email, calendar and contacts client (Exchange, EWS and CalDAV support). Linux only; Windows users can use Thunderbird or Outlook."
+script = "flatpak-install.sh"
+args = ["org.gnome.Evolution"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
 [[data]]
 name = "Open Source Apps"
 
@@ -1304,30 +1512,6 @@ data = "os"
 values = ["windows"]
 
 [[data.entries]]
-name = "Thunderbird"
-description = "Email, calendar and contacts client. Linux: Flatpak from Flathub."
-script = "flatpak-install.sh"
-args = ["org.mozilla.Thunderbird"]
-task_list = "FI"
-
-[[data.entries.preconditions]]
-matches = true
-data = "os"
-values = ["linux"]
-
-[[data.entries]]
-name = "Thunderbird"
-description = "Email, calendar and contacts client. Linux: Flatpak from Flathub."
-script = "app-install.ps1"
-args = ["Mozilla.Thunderbird", "thunderbird"]
-task_list = "WG"
-
-[[data.entries.preconditions]]
-matches = true
-data = "os"
-values = ["windows"]
-
-[[data.entries]]
 name = "KeePassXC"
 description = "Offline password manager. Linux: Flatpak from Flathub."
 script = "flatpak-install.sh"
@@ -1520,18 +1704,6 @@ data = "os"
 values = ["darwin"]
 
 [[data.entries]]
-name = "Thunderbird"
-description = "Email, calendar and contacts client. macOS: Homebrew."
-script = "brew-install.sh"
-args = ["cask:thunderbird"]
-task_list = "MP"
-
-[[data.entries.preconditions]]
-matches = true
-data = "os"
-values = ["darwin"]
-
-[[data.entries]]
 name = "KeePassXC"
 description = "Offline password manager. macOS: Homebrew."
 script = "brew-install.sh"
@@ -1548,6 +1720,222 @@ name = "qBittorrent"
 description = "BitTorrent client without ads. macOS: Homebrew."
 script = "brew-install.sh"
 args = ["cask:qbittorrent"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Shotcut"
+description = "Open-source non-linear video editor with a wide format support. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["org.shotcut.Shotcut"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Shotcut"
+description = "Open-source non-linear video editor with a wide format support. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Meltytech.Shotcut", "shotcut", "shotcut"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Shotcut"
+description = "Open-source non-linear video editor with a wide format support. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:shotcut"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "MuseScore"
+description = "Open-source music notation and composition software. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["org.musescore.MuseScore"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "MuseScore"
+description = "Open-source music notation and composition software. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Musescore.Musescore", "musescore", "musescore"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "MuseScore"
+description = "Open-source music notation and composition software. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:musescore"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Scribus"
+description = "Open-source desktop publishing for brochures, posters and PDFs. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["net.scribus.Scribus"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Scribus"
+description = "Open-source desktop publishing for brochures, posters and PDFs. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Scribus.Scribus", "scribus", "scribus"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Scribus"
+description = "Open-source desktop publishing for brochures, posters and PDFs. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:scribus"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "darktable"
+description = "Open-source RAW photo workflow and non-destructive editor. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["org.darktable.Darktable"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "darktable"
+description = "Open-source RAW photo workflow and non-destructive editor. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["darktable.darktable", "darktable", "darktable"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "darktable"
+description = "Open-source RAW photo workflow and non-destructive editor. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:darktable"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "FreeCAD"
+description = "Open-source parametric 3D CAD modeler for mechanical design. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["org.freecad.FreeCAD"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "FreeCAD"
+description = "Open-source parametric 3D CAD modeler for mechanical design. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["FreeCAD.FreeCAD", "freecad", "freecad"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "FreeCAD"
+description = "Open-source parametric 3D CAD modeler for mechanical design. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:freecad"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "QGIS"
+description = "Open-source geographic information system for maps and spatial analysis. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["org.qgis.qgis"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "QGIS"
+description = "Open-source geographic information system for maps and spatial analysis. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["OSGeo.QGIS", "qgis", "qgis"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "QGIS"
+description = "Open-source geographic information system for maps and spatial analysis. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:qgis"]
 task_list = "MP"
 
 [[data.entries.preconditions]]
@@ -2169,6 +2557,330 @@ matches = true
 data = "os"
 values = ["darwin"]
 
+[[data.entries]]
+name = "Bitwarden"
+description = "Open-source password manager with sync and browser extensions. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["com.bitwarden.desktop"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Bitwarden"
+description = "Open-source password manager with sync and browser extensions. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Bitwarden.Bitwarden", "bitwarden", "bitwarden"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Bitwarden"
+description = "Open-source password manager with sync and browser extensions. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:bitwarden"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Nextcloud"
+description = "Open-source file sync and share client for your own Nextcloud server. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["com.nextcloud.desktopclient.nextcloud"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Nextcloud"
+description = "Open-source file sync and share client for your own Nextcloud server. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Nextcloud.NextcloudDesktop", "nextcloud-client", "nextcloud"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Nextcloud"
+description = "Open-source file sync and share client for your own Nextcloud server. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:nextcloud"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Joplin"
+description = "Open-source note-taking and to-do app with Markdown and end-to-end encryption sync. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["net.cozic.joplin_desktop"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Joplin"
+description = "Open-source note-taking and to-do app with Markdown and end-to-end encryption sync. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Joplin.Joplin", "joplin", "joplin"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Joplin"
+description = "Open-source note-taking and to-do app with Markdown and end-to-end encryption sync. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:joplin"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Logseq"
+description = "Open-source local-first knowledge base and outliner. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["com.logseq.Logseq"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Logseq"
+description = "Open-source local-first knowledge base and outliner. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Logseq.Logseq", "logseq", "logseq"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Logseq"
+description = "Open-source local-first knowledge base and outliner. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:logseq"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Syncthing"
+description = "Open-source continuous file synchronization between devices. Linux: distro package."
+script = "app-install.sh"
+args = ["syncthing"]
+task_list = "I MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Syncthing"
+description = "Open-source continuous file synchronization between devices. Linux: distro package."
+script = "app-install.ps1"
+args = ["Syncthing.Syncthing", "syncthing", "syncthing"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Syncthing"
+description = "Open-source continuous file synchronization between devices. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["formula:syncthing"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Transmission"
+description = "Open-source BitTorrent client, lightweight and ad-free. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["com.transmissionbt.Transmission"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Transmission"
+description = "Open-source BitTorrent client, lightweight and ad-free. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Transmission.Transmission", "transmission", "transmission"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Transmission"
+description = "Open-source BitTorrent client, lightweight and ad-free. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:transmission"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Cryptomator"
+description = "Open-source client-side encryption for cloud storage (Dropbox, OneDrive, Google Drive). Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["org.cryptomator.Cryptomator"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Cryptomator"
+description = "Open-source client-side encryption for cloud storage (Dropbox, OneDrive, Google Drive). Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Cryptomator.Cryptomator", "cryptomator", "cryptomator"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Cryptomator"
+description = "Open-source client-side encryption for cloud storage (Dropbox, OneDrive, Google Drive). macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:cryptomator"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Calibre"
+description = "Open-source e-book manager and converter. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["com.calibre_ebook.calibre"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Calibre"
+description = "Open-source e-book manager and converter. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["calibre.calibre", "calibre", "calibre"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Calibre"
+description = "Open-source e-book manager and converter. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:calibre"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Anki"
+description = "Open-source spaced-repetition flashcard app. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["net.ankiweb.Anki"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Anki"
+description = "Open-source spaced-repetition flashcard app. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["Anki.Anki", "anki", "anki"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Anki"
+description = "Open-source spaced-repetition flashcard app. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:anki"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
 [[data]]
 name = "Gaming"
 
@@ -2245,3 +2957,39 @@ task_list = "FM"
 matches = true
 data = "os"
 values = ["windows"]
+
+[[data.entries]]
+name = "ONLYOFFICE Desktop Editors"
+description = "Open-source office suite with high compatibility for DOCX, XLSX and PPTX. Linux: Flatpak from Flathub."
+script = "flatpak-install.sh"
+args = ["org.onlyoffice.desktopeditors"]
+task_list = "FI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "ONLYOFFICE Desktop Editors"
+description = "Open-source office suite with high compatibility for DOCX, XLSX and PPTX. Linux: Flatpak from Flathub."
+script = "app-install.ps1"
+args = ["ONLYOFFICE.DesktopEditors", "onlyoffice", "onlyoffice"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "ONLYOFFICE Desktop Editors"
+description = "Open-source office suite with high compatibility for DOCX, XLSX and PPTX. macOS: Homebrew."
+script = "brew-install.sh"
+args = ["cask:onlyoffice"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]

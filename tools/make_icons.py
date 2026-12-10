@@ -26,6 +26,10 @@ BRANDS = {
     "winterminal": ("windowsterminal", "4D9BE6"),
     "steam": ("steam", "66C0F4"), "whatsapp": ("whatsapp", "25D366"), "dotnet": ("dotnet", "8B6FE8"), "rider": ("rider", "E8466D"),
     "visualstudio": ("visualstudio", "9B7BEA"), "word": ("microsoftword", "4C8BE0"),
+    "signal": ("signal", None), "element": ("element", None), "bitwarden": ("bitwarden", None),
+    "joplin": ("joplin", None), "logseq": ("logseq", None), "nextcloud": ("nextcloud", None),
+    "syncthing": ("syncthing", None), "transmission": ("transmission", None), "anki": ("anki", None),
+    "onlyoffice": ("onlyoffice", None), "freecad": ("freecad", None), "qgis": ("qgis", None),
     "linux": ("linux", "FCC624"), "windows": ("windows", "0A9DFF"), "apple": ("apple", "E8E8E8"),
 }
 
@@ -67,6 +71,7 @@ GLYPHS = {  # key -> (svg body, colour)
     "search": ('<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>', "7AA2F7"),
     "playdark": ('<polygon points="6 3 20 12 6 21 6 3"/>', "1A1B26"),
     "doc": ('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>', "7AA2F7"),
+    "mail": ('<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2.5 6.5 12 13 21.5 6.5"/>', "7DCFFF"),
     "gamepad": ('<line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>', "BB9AF7"),
     "check": ('<polyline points="20 6 9 17 4 12"/>', "9ECE6A"),
 }
