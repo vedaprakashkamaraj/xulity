@@ -4,6 +4,8 @@ All notable changes to X Utility are documented here. The format is based on Kee
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-10
+
 ### Added
 
 - New **Email** category with open-source clients across platforms: Thunderbird, Betterbird, Mailspring, NeoMutt and Evolution.
