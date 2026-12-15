@@ -146,6 +146,7 @@ export default function DownloadCenter() {
     );
   }, [data, platform, format.extension]);
   const checksums = useMemo(() => (data?.assets ?? []).filter((a) => a.kind === "Checksum"), [data]);
+  const setupAsset = useMemo(() => assets.find((a) => /setup/i.test(a.name)), [assets]);
 
   const copy = async (value: string, id: string) => {
     try {
@@ -192,7 +193,19 @@ export default function DownloadCenter() {
         </div>
 
         {platform === "windows" && (
-          <div className="mt-6">
+          <div className="mt-6 space-y-4">
+            {setupAsset && (
+              <div className="card">
+                <p className="eyebrow">Easiest install</p>
+                <h3 className="mt-3 text-xl font-semibold text-fg">Download XUtilitySetup.exe</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">
+                  Double-click the setup and X Utility installs itself, adds shortcuts and opens. The complete app is bundled, so Python is not required. Compare its SHA-256 with SHA256SUMS if SmartScreen asks before you continue.
+                </p>
+                <a href={setupAsset.browser_download_url} rel="noopener noreferrer" target="_blank" className="btn mt-5">
+                  <Download size={14} /> Download setup
+                </a>
+              </div>
+            )}
             <CommandCard
               title="Install with PowerShell"
               command={`irm ${rawBase}/get.ps1 | iex`}
@@ -286,7 +299,7 @@ export default function DownloadCenter() {
                       asset={asset}
                       copied={copied === String(asset.id)}
                       onCopy={() => void copy(asset.checksum ?? "", String(asset.id))}
-                      recommended={platform === "linux" && asset.name.toLowerCase().endsWith(format.extension.toLowerCase())}
+                      recommended={platform === "windows" ? asset.name.toLowerCase().includes("setup") : platform === "linux" && asset.name.toLowerCase().endsWith(format.extension.toLowerCase())}
                     />
                   ))}
                 </AnimatePresence>

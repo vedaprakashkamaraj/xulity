@@ -4,8 +4,11 @@ All notable changes to X Utility are documented here. The format is based on Kee
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-15
+
 ### Added
 
+- New **XUtilitySetup.exe** for Windows: download, double-click, and X Utility installs itself, creates Start Menu/desktop shortcuts and opens. It carries the self-contained app, so Python is not needed; Add/Remove Programs and `XUtilitySetup.exe --uninstall` remove it.
 - New **Windows 10/11 Tweaks** category in Applications Setup: Winaero Tweaker, Open-Shell, Windhawk, 7+ Taskbar Tweaker, ExplorerPatcher, ViVeTool and Win11Debloat. The Win11Debloat task downloads the official GitHub release and verifies its SHA-256 checksum before opening the wizard.
 - New **AI Tools** category in Applications Setup: Ollama, LM Studio, Jan, Claude Code, Claude, ChatGPT and Cursor. Linux installs use verified official downloads where package names are unreliable; macOS uses Homebrew and Windows uses winget.
 

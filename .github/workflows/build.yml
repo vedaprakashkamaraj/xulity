@@ -49,6 +49,16 @@ jobs:
         run: |
           pyinstaller --noconfirm --clean --onefile --name xutil-${{ runner.os }}-terminal xutil.py
           pyinstaller --noconfirm --clean --onefile --windowed --name xutil-${{ runner.os }}-app gui_entry.py
+      - name: Build the double-click Windows setup exe
+        if: matrix.os == 'windows-latest'
+        shell: bash
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed \
+            --name XUtilitySetup \
+            --icon assets/xutil.ico \
+            --add-data "dist/xutil-Windows-app.exe;payload" \
+            --add-data "VERSION;payload" \
+            packaging/windows_setup.py
       - uses: actions/upload-artifact@v4
         with:
           name: xutil-${{ runner.os }}

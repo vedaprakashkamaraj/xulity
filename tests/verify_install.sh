@@ -13,7 +13,7 @@ assert_file() { [ -f "$1" ] || fail "missing file: $1"; pass "file $1"; }
 assert_absent() { [ ! -e "$1" ] || fail "unexpected path: $1"; pass "absent $1"; }
 
 cd "$root"
-python3 -m py_compile xutil.py gui_entry.py build-onefile.py
+python3 -m py_compile xutil.py gui_entry.py build-onefile.py packaging/windows_setup.py
 python3 xutil.py --check >/dev/null
 python3 dist/xutil.py --check >/dev/null
 pass 'Python syntax and both catalogs'

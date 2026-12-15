@@ -69,9 +69,9 @@
     "checksumNames": ["sha256", "checksum", "checksums"],
     "instructions": {
       "windows": [
-        "Copy the PowerShell command above into a new terminal window.",
-        "It installs Python 3.11+ if needed, then copies X Utility to %LOCALAPPDATA%.",
-        "Open X Utility from the Start Menu or desktop; use the admin shortcut for system tasks.",
+        "Download XUtilitySetup.exe above and double-click it; no Python installation is needed.",
+        "The setup copies X Utility to %LOCALAPPDATA%, adds the Start Menu and desktop shortcuts, then opens the app.",
+        "If SmartScreen warns about an unsigned app, compare the SHA-256 with SHA256SUMS before choosing More info → Keep anyway.",
         "Remove it any time from Start Menu → Uninstall X Utility."
       ],
       "linux": [

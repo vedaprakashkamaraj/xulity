@@ -65,6 +65,8 @@ Review anything with `p` (preview) or `--dry-run` first. Scripts that change the
 `python3 build-onefile.py out.py` bundles `xutil.py` and all of `tabs/` into one self-contained file. It unpacks the catalog to a temp folder on start and deletes it on exit. Edit the files under `tabs/`, then rebuild.
 
 ## Install (recommended)
+Windows: download **[XUtilitySetup.exe](https://github.com/vedaprakashkamaraj/xulity/releases/latest/download/XUtilitySetup.exe)** and double-click it. It is a normal setup wizard: it installs X Utility for the current user, adds Start Menu/desktop shortcuts, and opens the app. No Python installation is needed. The file is unsigned, so Windows SmartScreen may ask you to choose *More info → Keep anyway*; compare it with `SHA256SUMS` on the release page first.
+
 One-line install from a fresh machine:
 ```
 Windows (PowerShell):  irm https://raw.githubusercontent.com/vedaprakashkamaraj/xulity/main/get.ps1 | iex
@@ -106,10 +108,10 @@ Windows-only tweaking utilities live under **Windows 10/11 Tweaks** in Applicati
 AI apps live under **AI Tools** in Applications Setup: Ollama, LM Studio, Jan, Claude Code, Claude, ChatGPT and Cursor. Linux tasks fetch official releases and verify their published SHA-256/SHA-512 checksums (or Anthropic's signed manifest) before installing; macOS uses Homebrew and Windows uses winget. Local-model tools download model weights separately, so the first model you open can be several gigabytes.
 
 ## Windows quick start
-1. In PowerShell, run `irm https://raw.githubusercontent.com/vedaprakashkamaraj/xulity/main/get.ps1 | iex`, or unzip and run `powershell -ExecutionPolicy Bypass -File .\install.ps1 -Run`. Python 3.11+ with tkinter is installed automatically via winget (with the signed official installer as a fallback).
+1. Download **XUtilitySetup.exe** from the latest release and double-click it. Python 3.11+ with tkinter is not needed: the setup carries the complete self-contained app. Prefer a command? Run `irm https://raw.githubusercontent.com/vedaprakashkamaraj/xulity/main/get.ps1 | iex`.
 2. Open **X Utility** from the Start Menu or desktop. For tasks that need Administrator, right-click it > Run as administrator, or use *Relaunch as Admin* in the sidebar.
 3. No install: `py -3 xutil.py --gui`.
-4. Uninstall: *Start Menu → Uninstall X Utility*, or run `powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall`.
+4. Uninstall: *Start Menu → Uninstall X Utility*, or run `"%LOCALAPPDATA%\xutil\XUtilitySetup.exe" --uninstall`.
 Notes: WhatsApp installs from the Microsoft Store (winget no longer carries it). *Microsoft Word* installs Microsoft 365 (needs your license). *Microsoft Word 2013* runs your own Office 2013 setup.exe/ISO (xutil never downloads or activates Office).
 
 ## Window app (Omarchy-style)
@@ -123,4 +125,4 @@ Notes: WhatsApp installs from the Microsoft Store (winget no longer carries it).
 
 Icons: brand logos come from the `simple-icons` npm package (CC0) and the rest are original line icons, stored in `xutil_icons.py`. To change them edit `tools/make_icons.py` and re-run it (needs `rsvg-convert`). Map an app to an icon in `ICON_FOR` inside `xutil.py`.
 
-Ready-made apps: push the repository to GitHub and run the **build** workflow in the Actions tab (also runs on `v*` tags). It first regenerates the single-file build so the catalog and icons are embedded, then produces `xutil-Windows-*.exe`, `xutil-Linux-*` and terminal versions, plus `xutil*.deb`, `xutil*.rpm` and `xutil*.AppImage` for Linux. A single `SHA256SUMS` file is published with every release. The Linux packages declare Python 3 and tkinter as dependencies and install the launcher and app-menu entry system-wide; the per-user scripts above install to `~/.local` instead.
+Ready-made apps: push the repository to GitHub and run the **build** workflow in the Actions tab (also runs on `v*` tags). It first regenerates the single-file build so the catalog and icons are embedded, then produces `XUtilitySetup.exe` (double-click installer), `xutil-Windows-*.exe`, `xutil-Linux-*` and terminal versions, plus `xutil*.deb`, `xutil*.rpm` and `xutil*.AppImage` for Linux. A single `SHA256SUMS` file is published with every release. The Linux packages declare Python 3 and tkinter as dependencies and install the launcher and app-menu entry system-wide; the per-user scripts above install to `~/.local` instead.
