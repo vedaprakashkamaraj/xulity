@@ -688,6 +688,10 @@ ICON_FOR = {
     "raycast": "search", "stats": "chart", "common apps": "layers",
     "whatsapp": "whatsapp", "steam": "steam", ".net sdk": "dotnet", "jetbrains rider": "rider", "visual studio community": "visualstudio",
     "microsoft word": "word", "microsoft word 2013": "word", "gaming": "gamepad", "office & productivity": "doc",
+    "windows 10/11 tweaks": "windows", "winaero tweaker": "wrench", "open-shell": "terminal", "windhawk": "wrench",
+    "7+ taskbar tweaker": "windows", "explorerpatcher": "windows", "vivetool": "terminal", "win11debloat": "wrench",
+    "ai tools": "chat", "ollama": "cpu", "lm studio": "cpu", "jan": "chat", "claude code": "terminal",
+    "claude": "chat", "chatgpt": "chat", "cursor": "code",
 }
 CHIPS = {"I": ("root", 0), "MP": ("pkg", 0), "FI": ("flatpak", 0), "WG": ("winget", 0), "A": ("admin", 1), "SS": ("service", 0),
          "FM": ("files", 0), "RP": ("removes", 1), "D": ("disk", 1), "K": ("kernel", 1), "SI": ("system", 1), "R": ("reboot", 1),

@@ -101,6 +101,10 @@ Each card shows three small logos for where the app exists. Apps that can't run 
 macOS installs use `tabs/applications-setup/brew-install.sh` (needs Homebrew from https://brew.sh); entries are in `tab_data.toml` with `data = "os"`, `values = ["darwin"]`. An app with entries for 2+ OSes sharing the same `name` is shown once under Common; to add an app to a platform, add an entry with that OS precondition.
 macOS and Windows entries were written from the Homebrew / winget / Chocolatey package names and were **not executed** here (Linux build host); Linux entries and the engine were.
 
+Windows-only tweaking utilities live under **Windows 10/11 Tweaks** in Applications Setup (Winaero Tweaker, Open-Shell, Windhawk, 7+ Taskbar Tweaker, ExplorerPatcher, ViVeTool and Win11Debloat). Deep shell or feature-flag changes can be reverted by Windows updates, so preview with `p` and create a restore point before applying them.
+
+AI apps live under **AI Tools** in Applications Setup: Ollama, LM Studio, Jan, Claude Code, Claude, ChatGPT and Cursor. Linux tasks fetch official releases and verify their published SHA-256/SHA-512 checksums (or Anthropic's signed manifest) before installing; macOS uses Homebrew and Windows uses winget. Local-model tools download model weights separately, so the first model you open can be several gigabytes.
+
 ## Windows quick start
 1. In PowerShell, run `irm https://raw.githubusercontent.com/vedaprakashkamaraj/xulity/main/get.ps1 | iex`, or unzip and run `powershell -ExecutionPolicy Bypass -File .\install.ps1 -Run`. Python 3.11+ with tkinter is installed automatically via winget (with the signed official installer as a fallback).
 2. Open **X Utility** from the Start Menu or desktop. For tasks that need Administrator, right-click it > Run as administrator, or use *Relaunch as Admin* in the sidebar.

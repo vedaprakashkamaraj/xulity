@@ -4,6 +4,11 @@ All notable changes to X Utility are documented here. The format is based on Kee
 
 ## [Unreleased]
 
+### Added
+
+- New **Windows 10/11 Tweaks** category in Applications Setup: Winaero Tweaker, Open-Shell, Windhawk, 7+ Taskbar Tweaker, ExplorerPatcher, ViVeTool and Win11Debloat. The Win11Debloat task downloads the official GitHub release and verifies its SHA-256 checksum before opening the wizard.
+- New **AI Tools** category in Applications Setup: Ollama, LM Studio, Jan, Claude Code, Claude, ChatGPT and Cursor. Linux installs use verified official downloads where package names are unreliable; macOS uses Homebrew and Windows uses winget.
+
 ## [0.1.3] - 2026-12-10
 
 ### Added

@@ -2993,3 +2993,295 @@ task_list = "MP"
 matches = true
 data = "os"
 values = ["darwin"]
+
+[[data]]
+name = "Windows 10/11 Tweaks"
+
+[[data.entries]]
+name = "Winaero Tweaker"
+description = "Freeware tweaks for Windows 10 and 11: taskbar, Explorer, context menus and appearance. Windows only."
+script = "app-install.ps1"
+args = ["winaero.tweaker"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Open-Shell"
+description = "Open-source Start menu replacement and classic shell tweaks for Windows 10 and 11. Windows only."
+script = "app-install.ps1"
+args = ["Open-Shell.Open-Shell-Menu"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Windhawk"
+description = "Open-source platform with community mods for the Windows 10/11 taskbar, Start menu and Explorer. Windows only."
+script = "app-install.ps1"
+args = ["RamenSoftware.Windhawk"]
+task_list = "WG SI"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "7+ Taskbar Tweaker"
+description = "Customize the Windows 10 taskbar. The Windows 11 taskbar is not supported; use Windhawk mods there. Windows only."
+script = "app-install.ps1"
+args = ["RamenSoftware.7+TaskbarTweaker"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "ExplorerPatcher"
+description = "Restore Windows 10-style taskbar and Start menu on Windows 11, with Explorer tweaks. Can be flagged by antivirus and undone by Windows updates. Windows only."
+script = "app-install.ps1"
+args = ["valinet.ExplorerPatcher"]
+task_list = "WG SI"
+multi_select = false
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "ViVeTool"
+description = "Command-line tool for hidden Windows 10/11 feature flags. For power users: changing flags can destabilize Windows. Windows only."
+script = "app-install.ps1"
+args = ["thebookisclosed.Vive"]
+task_list = "WG SI"
+multi_select = false
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Win11Debloat"
+description = "Open-source script for Windows 10 and 11: remove preinstalled apps, disable telemetry and ads, and adjust Start/taskbar. Downloads the official GitHub release after SHA-256 verification and opens its wizard."
+script = "win11debloat-install.ps1"
+task_list = "A SI RP"
+multi_select = false
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data]]
+name = "AI Tools"
+
+[[data.entries]]
+name = "Ollama"
+description = "Run open language models locally with a simple CLI and API. Linux: official release installer after SHA-256 verification. macOS: Homebrew formula (CPU backend). Windows: winget."
+script = "ollama-install.sh"
+task_list = "A"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Ollama"
+description = "Run open language models locally with a simple CLI and API. Linux: official release installer after SHA-256 verification. macOS: Homebrew formula (CPU backend). Windows: winget."
+script = "brew-install.sh"
+args = ["formula:ollama"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Ollama"
+description = "Run open language models locally with a simple CLI and API. Linux: official release installer after SHA-256 verification. macOS: Homebrew formula (CPU backend). Windows: winget."
+script = "app-install.ps1"
+args = ["Ollama.Ollama"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "LM Studio"
+description = "Desktop app for discovering and running local LLMs, with a chat UI and OpenAI-compatible API. Linux: official AppImage with SHA-512 verification. macOS: Homebrew. Windows: winget."
+script = "lmstudio-install.sh"
+task_list = "D"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "LM Studio"
+description = "Desktop app for discovering and running local LLMs, with a chat UI and OpenAI-compatible API. Linux: official AppImage with SHA-512 verification. macOS: Homebrew. Windows: winget."
+script = "brew-install.sh"
+args = ["cask:lm-studio"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "LM Studio"
+description = "Desktop app for discovering and running local LLMs, with a chat UI and OpenAI-compatible API. Linux: official AppImage with SHA-512 verification. macOS: Homebrew. Windows: winget."
+script = "app-install.ps1"
+args = ["ElementLabs.LMStudio"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Jan"
+description = "Open-source offline AI chat app with local models and an MCP-capable agent. Linux: official GitHub AppImage with SHA-256 verification. macOS: Homebrew. Windows: winget."
+script = "jan-install.sh"
+task_list = "D"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Jan"
+description = "Open-source offline AI chat app with local models and an MCP-capable agent. Linux: official GitHub AppImage with SHA-256 verification. macOS: Homebrew. Windows: winget."
+script = "brew-install.sh"
+args = ["cask:jan"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Jan"
+description = "Open-source offline AI chat app with local models and an MCP-capable agent. Linux: official GitHub AppImage with SHA-256 verification. macOS: Homebrew. Windows: winget."
+script = "app-install.ps1"
+args = ["Jan.Jan"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Claude Code"
+description = "Anthropic's terminal coding assistant. Linux: verified from Anthropic's signed release manifest. macOS: Homebrew. Windows: winget. Sign in on first run."
+script = "claude-code-install.sh"
+task_list = "D"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["linux"]
+
+[[data.entries]]
+name = "Claude Code"
+description = "Anthropic's terminal coding assistant. Linux: verified from Anthropic's signed release manifest. macOS: Homebrew. Windows: winget. Sign in on first run."
+script = "brew-install.sh"
+args = ["cask:claude-code"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Claude Code"
+description = "Anthropic's terminal coding assistant. Linux: verified from Anthropic's signed release manifest. macOS: Homebrew. Windows: winget. Sign in on first run."
+script = "app-install.ps1"
+args = ["Anthropic.ClaudeCode"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Claude"
+description = "Anthropic's official Claude desktop app. macOS: Homebrew. Windows: winget. Not available as a verified Linux desktop build here."
+script = "brew-install.sh"
+args = ["cask:claude"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "Claude"
+description = "Anthropic's official Claude desktop app. macOS: Homebrew. Windows: winget. Not available as a verified Linux desktop build here."
+script = "app-install.ps1"
+args = ["Anthropic.Claude"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "ChatGPT"
+description = "OpenAI's official ChatGPT desktop app. macOS: Homebrew. Windows: winget. Not available as a verified Linux desktop build here."
+script = "brew-install.sh"
+args = ["cask:chatgpt"]
+task_list = "MP"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["darwin"]
+
+[[data.entries]]
+name = "ChatGPT"
+description = "OpenAI's official ChatGPT desktop app. macOS: Homebrew. Windows: winget. Not available as a verified Linux desktop build here."
+script = "app-install.ps1"
+args = ["OpenAI.ChatGPT"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
+
+[[data.entries]]
+name = "Cursor"
+description = "AI-first code editor based on VS Code. Windows: winget. macOS and Linux use official installers not yet packaged here."
+script = "app-install.ps1"
+args = ["Anysphere.Cursor"]
+task_list = "WG"
+
+[[data.entries.preconditions]]
+matches = true
+data = "os"
+values = ["windows"]
