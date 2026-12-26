@@ -31,7 +31,7 @@ X Utility uses a TOML catalog of scripts, filters tasks by system preconditions,
 | **Cross-platform catalog** | Browse common and platform-specific applications, using the appropriate package manager for your OS. |
 | **Desktop + terminal** | Search, select, preview, and queue tasks in the interface that suits your workflow. |
 | **System setup** | Run app installation and system tasks from one organized menu. |
-| **Customization** | Choose from nine GUI themes and keyboard-friendly controls. |
+| **Customization** | Choose from nine GUI themes, two icon styles, and keyboard-friendly controls. |
 | **Portable & installable** | Use a self-contained Windows installer, Linux packages, or run from source. |
 | **Review before executing** | Inspect scripts and use dry-run mode; check task flags and confirmation prompts. |
 
@@ -145,19 +145,21 @@ AI apps live under **AI Tools** in Applications Setup: Ollama, LM Studio, Jan, C
 - Sidebar tabs, a Walker-style search box that searches every tab, card grid grouped by category, detail panel with the script source, a queue/log window with per-task status and an input line for prompts.
 - Install animation: while tasks run you get a spinning ring around the app icon, a smooth progress bar with a shimmer, a per-task queue with animated check marks, a timer, and a success or error finish. The log is under "Details" (click *hide* to collapse it).
 - 9 themes: Aether (default), Omarchy (default on Omarchy — reads the active desktop theme at startup), Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Matte Black. Click the theme box (right-click = previous) or press `t`. Remembered in `~/.config/xutil/gui.json`; `--gui-theme NAME` overrides.
-- Keys: arrows move, `Space` select, `Enter` run highlighted, `Ctrl+Enter` run selected, `/` or `Ctrl+K` search, `Esc` clear, `[` `]` or `1-4` switch tab, `t` theme.
+- Keys: arrows move, `Space` select, `Enter` run highlighted, `Ctrl+Enter` run selected, `/` or `Ctrl+K` search, `Esc` clear, `[` `]` or `1-4` switch tab, `t` theme, `o` icon style.
 - Fonts: headings and labels prefer Inter / Segoe UI / SF Pro Text / Roboto / Noto Sans; the log and script preview use JetBrainsMono Nerd Font / JetBrains Mono / Cascadia / DejaVu Sans Mono, whichever exists. Below 1040px wide the detail panel folds away to leave room for the card grid.
 - Needs tkinter: Fedora `sudo dnf install python3-tkinter`, Debian/Ubuntu `sudo apt install python3-tk`, Arch `sudo pacman -S tk` (install.sh does this for you).
 
-Icons: brand logos come from the `simple-icons` npm package (CC0) and the rest are original line icons, stored in `xutil_icons.py`. To change them edit `tools/make_icons.py` and re-run it (needs `rsvg-convert`). Map an app to an icon in `ICON_FOR` inside `xutil.py`.
+Icons: two selectable styles — **Classic** (default away from Omarchy) and **Omarchy** (default on Omarchy, or press `o` / click the icon-style row at the bottom of the sidebar). The Omarchy style uses 16×16 pixel grids from `xutil_omarchy_icons.py`, tinted from the active Omarchy `colors.toml` palette (or from the matching xutil theme elsewhere), with exact Omarchy arcade art for 17 well-known apps and pixelated versions of the rest; no Omarchy install or external renderer is needed at runtime. `--gui-icons classic|omarchy` overrides, and the choice is remembered in `~/.config/xutil/gui.json`.
+
+Classic brand logos come from the `simple-icons` npm package (CC0) and the rest are original line icons, stored in `xutil_icons.py`. To change them edit `tools/make_icons.py` or `tools/make_omarchy_icons.py` and re-run them (needs `rsvg-convert`). Map an app to an icon in `ICON_FOR` inside `xutil.py`.
 
 Ready-made apps: push the repository to GitHub and run the **build** workflow in the Actions tab (also runs on `v*` tags). It first regenerates the single-file build so the catalog and icons are embedded, then produces `XUtilitySetup.exe` (double-click installer), `xutil-Windows-*.exe`, `xutil-Linux-*` and terminal versions, plus `xutil*.deb`, `xutil*.rpm` and `xutil*.AppImage` for Linux. A single `SHA256SUMS` file is published with every release. The Linux packages declare Python 3 and tkinter as dependencies and install the launcher and app-menu entry system-wide; the per-user scripts above install to `~/.local` instead.
 
 ## Keys
-`↑↓`/`j k` move, `→`/`Enter` open, `←`/`h` back, `Tab` next tab, `Space` select, `Enter` run (or `r` for the selection), `p` preview source, `/` search, `g` flag legend, `t` theme, `q` quit.
+`↑↓`/`j k` move, `→`/`Enter` open, `←`/`h` back, `Tab` next tab, `Space` select, `Enter` run (or `r` for the selection), `p` preview source, `/` search, `g` flag legend, `t` theme, `o` icon style, `q` quit.
 
 ## Options
-`-c FILE` config (`auto_execute`, `skip_confirmation`, `size_bypass`; TOML or JSON) · `-y` skip confirmation · `-u` show everything (unsafe) · `-s` ignore terminal size · `-r` skip root warning · `-t compatible` ASCII theme · `--list` · `--check` · `--dry-run`
+`-c FILE` config (`auto_execute`, `skip_confirmation`, `size_bypass`; TOML or JSON) · `-y` skip confirmation · `-u` show everything (unsafe) · `-s` ignore terminal size · `-r` skip root warning · `-t compatible` ASCII theme · `--gui-theme NAME` · `--gui-icons classic|omarchy` · `--list` · `--check` · `--dry-run`
 
 Example config (works on both OSes because entries share display names):
 ```toml

@@ -116,7 +116,7 @@ step 3 6 "Preparing files in $APPDIR..."
 STAGE="${APPDIR}.stage.$$"
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
-cp -R "$here/xutil.py" "$here/xutil_icons.py" "$here/install.sh" "$here/uninstall.sh" "$here/tabs" "$here/assets" "$STAGE/"
+cp -R "$here/xutil.py" "$here/xutil_icons.py" "$here/xutil_omarchy_icons.py" "$here/install.sh" "$here/uninstall.sh" "$here/tabs" "$here/assets" "$STAGE/"
 find "$STAGE" -name '__pycache__' -prune -exec rm -rf {} + 2>/dev/null || true
 
 step 4 6 'Verifying the application catalog...'

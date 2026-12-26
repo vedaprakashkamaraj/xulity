@@ -61,7 +61,7 @@ New-Item -ItemType Directory -Path $env:LOCALAPPDATA -Force | Out-Null
 & $script
 if ($LASTEXITCODE -ne 0) { throw "install exited $LASTEXITCODE" }
 $app = Join-Path $env:LOCALAPPDATA 'xutil'
-foreach ($f in @('xutil.py', 'xutil_icons.py', 'install.ps1', 'xutil.cmd', 'uninstall.cmd', '.xutil-install.json')) {
+foreach ($f in @('xutil.py', 'xutil_icons.py', 'xutil_omarchy_icons.py', 'install.ps1', 'xutil.cmd', 'uninstall.cmd', '.xutil-install.json')) {
     if (-not (Test-Path -LiteralPath (Join-Path $app $f))) { throw "missing installed file: $f" }
 }
 if (-not (Test-Path -LiteralPath (Join-Path $app 'tabs/tabs.toml'))) { throw 'tabs were not copied' }

@@ -129,7 +129,7 @@ function Install-Python {
 }
 
 function Get-SourceRoot {
-    $required = @('xutil.py', 'xutil_icons.py', 'tabs', 'assets')
+    $required = @('xutil.py', 'xutil_icons.py', 'xutil_omarchy_icons.py', 'tabs', 'assets')
     foreach ($dir in @($here, (Get-Location).Path)) {
         if (@($required | Where-Object { -not (Test-Path -LiteralPath (Join-Path $dir $_)) }).Count -eq 0) {
             Step 1 5 'Using the local X Utility source...'
@@ -186,7 +186,7 @@ try {
     $stage = Join-Path $env:TEMP ("xutil_stage_" + [guid]::NewGuid().ToString('N'))
     $script:StageDir = $stage
     New-Item -ItemType Directory -Path $stage | Out-Null
-    Copy-Item -LiteralPath (Join-Path $source 'xutil.py'), (Join-Path $source 'xutil_icons.py'), (Join-Path $source 'install.ps1') -Destination $stage -Force
+    Copy-Item -LiteralPath (Join-Path $source 'xutil.py'), (Join-Path $source 'xutil_icons.py'), (Join-Path $source 'xutil_omarchy_icons.py'), (Join-Path $source 'install.ps1') -Destination $stage -Force
     Copy-Item -LiteralPath (Join-Path $source 'tabs'), (Join-Path $source 'assets') -Destination $stage -Recurse -Force
     Get-ChildItem -Path $stage -Recurse -Directory -Filter '__pycache__' | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 

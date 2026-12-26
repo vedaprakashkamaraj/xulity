@@ -13,7 +13,7 @@ assert_file() { [ -f "$1" ] || fail "missing file: $1"; pass "file $1"; }
 assert_absent() { [ ! -e "$1" ] || fail "unexpected path: $1"; pass "absent $1"; }
 
 cd "$root"
-python3 -m py_compile xutil.py gui_entry.py build-onefile.py packaging/windows_setup.py
+python3 -m py_compile xutil.py gui_entry.py build-onefile.py packaging/windows_setup.py xutil_omarchy_icons.py tools/make_omarchy_icons.py
 python3 xutil.py --check >/dev/null
 python3 dist/xutil.py --check >/dev/null
 pass 'Python syntax and both catalogs'
@@ -42,6 +42,25 @@ for n in sorted(sizes):
         raise SystemExit('no icon variant for size %d (%s)' % (n, s))
 PY
 pass 'GUI icon sizes resolve'
+
+# Every classic icon key needs an Omarchy pixel grid, and the role palette must render.
+python3 - <<'PY'
+import sys
+sys.path.insert(0, '.')
+from xutil_icons import ICONS
+from xutil_omarchy_icons import GRIDS, ROLES
+from xutil import THEMES, DEFAULT_THEME, theme_icon_colors, omarchy_icon_roles, omarchy_icon_png
+keys = {k.split('.')[0] for k in ICONS}
+assert keys <= set(GRIDS), 'missing Omarchy grids: %s' % sorted(keys - set(GRIDS))
+for grid in GRIDS.values():
+    assert len(grid) == 16 and all(len(r) == 16 and set(r) <= set(ROLES) | {'.'} for r in grid)
+roles = omarchy_icon_roles(theme_icon_colors(THEMES[DEFAULT_THEME]))
+assert roles and set(ROLES.values()) <= set(roles), 'Omarchy role palette incomplete'
+for key in ('logo', 'firefox', 'folder', 'check', 'playdark', 'windows'):
+    png = omarchy_icon_png(GRIDS[key], 32, roles, ROLES)
+    assert png[:8] == b'\x89PNG\r\n\x1a\n', 'bad PNG for %s' % key
+PY
+pass 'Omarchy icon style renders'
 
 for script in install.sh uninstall.sh get.sh packaging/build_packages.sh packaging/cleanup.sh; do
     sh -n "$script"
@@ -79,7 +98,7 @@ pass 'reinstall is idempotent'
 # A broken catalog must abort before anything is installed.
 broken="$tmp/broken"
 mkdir -p "$broken"
-cp xutil.py xutil_icons.py install.sh uninstall.sh VERSION "$broken/"
+cp xutil.py xutil_icons.py xutil_omarchy_icons.py install.sh uninstall.sh VERSION "$broken/"
 cp -R tabs assets "$broken/"
 rm "$broken/tabs/tabs.toml"
 if HOME="$tmp/broken-home" PREFIX="$tmp/broken-prefix" sh "$broken/install.sh" --no-deps >"$tmp/broken.log" 2>&1; then

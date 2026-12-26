@@ -655,6 +655,175 @@ OMARCHY_THEME = omarchy_palette()
 if OMARCHY_THEME:
     THEMES["Omarchy"] = OMARCHY_THEME  # live colours from the active Omarchy theme
 DEFAULT_THEME = "Omarchy" if OMARCHY_THEME else "Aether"
+
+
+def omarchy_theme_colors():
+    """Full active Omarchy theme palette (for deriving its icon colours)."""
+    if WINDOWS or OS_NAME != "linux":
+        return None
+    try:
+        c = tomllib.loads((Path.home() / ".local/state/omarchy/current/theme/colors.toml").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return {str(k): str(v) for k, v in c.items()}
+
+
+def omarchy_icon_roles(colors):
+    """Derive Omarchy's icon roles from a resolved palette (mirrors omarchy-theme-icon-palette)."""
+    def norm(c):
+        c = str(c).strip()
+        if re.fullmatch(r"#[0-9a-fA-F]{6}", c):
+            return c.lower()
+        if re.fullmatch(r"#[0-9a-fA-F]{8}", c):
+            return "#" + c[1:7].lower()
+        if re.fullmatch(r"0x[0-9a-fA-F]{8}", c):
+            return "#" + c[4:].lower()
+        m = re.fullmatch(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", c, re.I)
+        return "#%02x%02x%02x" % tuple(min(255, int(v)) for v in m.groups()) if m else None
+
+    C = {k: v for k, v in ((k, norm(v)) for k, v in colors.items()) if v}
+    bg, fg, main = C.get("background"), C.get("foreground"), C.get("accent")
+    if not (bg and fg and main):
+        return None
+
+    def channels(c):
+        return [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+
+    def hls(c):
+        r, g, b = channels(c)
+        hi, lo = max(r, g, b), min(r, g, b)
+        l = (hi + lo) / 2
+        if hi == lo:
+            return 0.0, l, 0.0
+        d = hi - lo
+        s = d / (hi + lo if l <= 0.5 else 2 - hi - lo)
+        h = ((g - b) / d if hi == r else 2 + (b - r) / d if hi == g else 4 + (r - g) / d) * 60
+        return (h + 360) % 360, l, s
+
+    def dist(a, b):
+        return sum((x - y) ** 2 for x, y in zip(channels(a), channels(b))) ** 0.5
+
+    def mix(a, b, p):
+        return "#%02x%02x%02x" % tuple(round(x * (1 - p) + y * p) for x, y in zip(channels(a), channels(b)))
+
+    def hls_hex(h, l, s):
+        h = (h % 360) / 360
+        q = l * (1 + s) if l < 0.5 else l + s - l * s
+        p = 2 * l - q
+        def hue(t):
+            t %= 1
+            if t < 1 / 6: return p + (q - p) * 6 * t
+            if t < 1 / 2: return q
+            if t < 2 / 3: return p + (q - p) * (2 / 3 - t) * 6
+            return p
+        return "#%02x%02x%02x" % tuple(round(v * 255) for v in (hue(h + 1 / 3), hue(h), hue(h - 1 / 3)))
+
+    def distinct(c, frm, apart, fallback):
+        return c if c and dist(c, frm) > apart else fallback
+
+    def gap(a, b):
+        d = abs(hls(a)[0] - hls(b)[0])
+        return min(d, 360 - d)
+
+    HUES = "red orange yellow green cyan blue magenta bright_red bright_yellow bright_green bright_cyan bright_blue bright_magenta"
+    def bare():
+        return not any(k in C for k in HUES.split())
+
+    def drawn(h):
+        _, l, s = hls(main)
+        return hls_hex(h, max(0.5, min(0.65, l)), max(0.55, s))
+
+    def pick(keys, lo, hi):
+        for k in keys.split():
+            c = C.get(k)
+            if c and hls(c)[2] >= 0.12 and lo <= hls(c)[0] <= hi and gap(c, main) >= 25:
+                return c
+        return None
+
+    def vivid():
+        best = None
+        for k in HUES.split():
+            c = C.get(k)
+            if c and hls(c)[2] >= 0.35 and gap(c, main) >= 40 and 0.3 <= hls(c)[1] <= 0.85:
+                if best is None or hls(c)[2] > hls(best)[2]:
+                    best = c
+        return best
+
+    if C.get("mode") == "light":
+        paper = bg
+        body = distinct(C.get("lighter_background"), bg, 0.02, mix(bg, fg, 0.06))
+        shadow = mix(distinct(C.get("dark_background"), bg, 0.02, mix(bg, fg, 0.1)), fg, 0.35)
+    else:
+        paper = distinct(C.get("bright_foreground"), bg, 0.3, fg)
+        body = bg
+        shadow = C.get("darker_background")
+        if not shadow or hls(shadow)[1] > hls(bg)[1] + 0.05:
+            shadow = mix(bg, "#000000", 0.5)
+    if hls(main)[2] < 0.2 or dist(main, paper) <= 0.25:
+        if C.get("blue"):
+            main = C["blue"]
+
+    mark = pick("bright_magenta magenta", 245, 290) or pick("yellow bright_yellow green orange", 30, 55) or vivid()
+    if mark is None and bare() and hls(main)[2] >= 0.2:
+        mark = hls_hex(hls(main)[0] + 40, hls(main)[1], hls(main)[2])
+    mark = mark or mix(fg, C.get("muted", body), 0.5)
+
+    edge = C.get("muted")
+    if not edge or dist(edge, body) <= 0.08 or dist(edge, paper) <= 0.15 or dist(edge, fg) <= 0.05:
+        edge = mix(body, fg, 0.25)
+    ink = C.get("dark_foreground")
+    if not ink or dist(ink, paper) <= 0.15:
+        ink = mix(paper, body, 0.55)
+    red = C.get("red")
+    if not red or (bare() and hls(red)[2] < 0.2):
+        red = drawn(355)
+    orange = C.get("orange")
+    if not orange or (bare() and hls(orange)[2] < 0.2):
+        orange = drawn(25)
+
+    roles = dict(icon_main=main, icon_main_end=mix(main, paper, 0.3), icon_mark=mark,
+                 icon_paper=paper, icon_body=body, icon_edge=edge, icon_ink=ink, icon_shadow=shadow,
+                 icon_contrast=shadow if C.get("mode") != "light" else fg, icon_red=red, icon_orange=orange)
+    for k in roles:
+        if k in C:
+            roles[k] = C[k]
+    return roles
+
+
+def theme_icon_colors(theme):
+    """Build an Omarchy-shaped palette from one of xutil's colour themes."""
+    return dict(mode="dark", background=theme["bg"], dark_background=mix(theme["bg"], "#000000", 0.35),
+                darker_background=mix(theme["bg"], "#000000", 0.65), lighter_background=theme["surface2"],
+                foreground=theme["fg"], bright_foreground=theme["fg"], dark_foreground=theme["dim"],
+                muted=theme["border"], accent=theme["accent"], blue=theme["accent"],
+                red=theme["bad"], orange=theme["warn"], yellow=theme["warn"], green=theme["good"])
+
+
+def omarchy_icon_png(grid, size, roles, role_map, dim=False):
+    """Render a 16x16 role grid into a crisp RGBA PNG at `size` pixels."""
+    import struct
+    import zlib
+    cols = {}
+    for ch, var in role_map.items():
+        hexc = roles[var]
+        if dim:
+            hexc = mix(hexc, roles["icon_body"], 0.62)
+        cols[ch] = bytes(int(hexc[i:i + 2], 16) for i in (1, 3, 5)) + b"\xff"
+    cols["."] = b"\x00\x00\x00\x00"
+    raw = bytearray()
+    for y in range(size):
+        raw.append(0)
+        gy = y * 16 // size
+        row = grid[gy]
+        for x in range(size):
+            raw.extend(cols[row[x * 16 // size]])
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(bytes(raw), 6))
+            + chunk(b"IEND", b""))
+
 FONT_PREF = ["JetBrainsMono Nerd Font", "JetBrainsMono NF", "JetBrains Mono", "CaskaydiaMono Nerd Font", "Cascadia Mono",
              "Cascadia Code", "Fira Code", "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "Courier New"]
 
@@ -748,6 +917,10 @@ def run_gui(tabs, args):
         from xutil_icons import ICONS
     except ImportError:
         ICONS = {}
+    try:
+        from xutil_omarchy_icons import GRIDS as OMGRIDS, ROLES as OMROLES
+    except ImportError:
+        OMGRIDS, OMROLES = {}, {}
 
     admin = is_admin()
     env = gui_env(admin)
@@ -767,7 +940,9 @@ def run_gui(tabs, args):
 
     cfg = load_gui_cfg()
     name = getattr(args, "gui_theme", None) or cfg.get("theme") or DEFAULT_THEME
-    S = dict(theme=name if name in THEMES else DEFAULT_THEME, tab=0, focus=None, hover=None)
+    ico_style = getattr(args, "gui_icons", None) or cfg.get("icons") or ("omarchy" if OMARCHY_THEME else "classic")
+    S = dict(theme=name if name in THEMES else DEFAULT_THEME, icons=ico_style if ico_style in ("classic", "omarchy") else "classic",
+             tab=0, focus=None, hover=None)
     sel = {}                     # id(node) -> node  (survives rebuilds)
     dry = tk.BooleanVar(value=bool(args.dry_run))
     query = tk.StringVar()
@@ -779,7 +954,21 @@ def run_gui(tabs, args):
     def C(k):
         return THEMES[S["theme"]][k]
 
+    def omarchy_roles():
+        c = omarchy_theme_colors() if S["theme"] == "Omarchy" else None
+        return (omarchy_icon_roles(c or theme_icon_colors(THEMES[S["theme"]]))
+                or omarchy_icon_roles(theme_icon_colors(THEMES["Aether"])) or {})
+
     def icon(key, size=32):
+        if S["icons"] == "omarchy" and OMGRIDS:
+            dim = size == "d16"
+            px = 16 if size in ("16", "d16") else (size if isinstance(size, int) else 32)
+            grid = OMGRIDS.get(key)
+            if grid:
+                ck = (key, px, dim, S["theme"])
+                if ck not in cache:
+                    cache[ck] = tk.PhotoImage(data=omarchy_icon_png(grid, px, omarchy_roles(), OMROLES, dim))
+                return cache[ck]
         # Icons are generated only in a few raster sizes.  Callers use a
         # mix of exact variant names ("16", "d16") and pixel sizes, so pick
         # the closest available variant instead of silently returning None.
@@ -1589,6 +1778,14 @@ def run_gui(tabs, args):
         S["theme"] = names[(names.index(S["theme"]) + step) % len(names)]
         cfg["theme"] = S["theme"]
         save_gui_cfg(cfg)
+        cache.clear()
+        build()
+
+    def cycle_icons():
+        S["icons"] = "omarchy" if S["icons"] == "classic" else "classic"
+        cfg["icons"] = S["icons"]
+        save_gui_cfg(cfg)
+        cache.clear()
         build()
 
     def adapt_layout(_=None):
@@ -1651,6 +1848,14 @@ def run_gui(tabs, args):
         for w in walk(tb):
             w.bind("<Button-1>", lambda e: cycle_theme(1))
             w.bind("<Button-3>", lambda e: cycle_theme(-1))
+        ib = tk.Frame(foot, bg=C("surface"), cursor="")
+        ib.pack(fill="x", pady=(6, 0))
+        pixel = S["icons"] == "omarchy"
+        tk.Label(ib, image=icon("logo" if pixel else "grid", 22), bg=C("surface")).pack(side="left", padx=(10, 8), pady=7)
+        tk.Label(ib, text="Omarchy icons" if pixel else "Classic icons", font=F["small"], bg=C("surface"), fg=C("fg")).pack(side="left")
+        tk.Label(ib, text="●" if pixel else "○", font=F["tiny"], bg=C("surface"), fg=C("accent") if pixel else C("dim")).pack(side="right", padx=12)
+        for w in walk(ib):
+            w.bind("<Button-1>", lambda e: cycle_icons())
         tk.Label(foot, text=f"● {PLAT_LABEL.get(OS_NAME, OS_NAME)} (this computer)\n   {'administrator' if admin else 'standard user'}", font=F["tiny"], bg=C("side"), fg=C("dim"), justify="left").pack(anchor="w", pady=(10, 0))
 
         # main column
@@ -1748,6 +1953,8 @@ def run_gui(tabs, args):
             clear_sel() if sel and not query.get() else query.set("")
         elif k == "t":
             cycle_theme(1)
+        elif k == "o":
+            cycle_icons()
         elif k == "i" and not (e.state & 4):
             install_dialog()
         elif k == "bracketright":
@@ -1779,7 +1986,8 @@ def run_gui(tabs, args):
 
     build()
     root._x = dict(sel=sel, go=go, S=S, W=W, cards=cards, visible=visible, pick_tab=pick_tab, cycle_theme=cycle_theme,
-                   run_tasks=run_tasks, install_dialog=install_dialog, set_focus=set_focus, toggle=toggle, query=query, open_log=open_log, tabs=tabs)  # test hook
+                   cycle_icons=cycle_icons, run_tasks=run_tasks, install_dialog=install_dialog, set_focus=set_focus,
+                   toggle=toggle, query=query, open_log=open_log, tabs=tabs)  # test hook
     root.mainloop()
 
 
@@ -1906,7 +2114,7 @@ def install_self(system=False, remove=False):
     else:
         shutil.copy2(me, base / "xutil.py")
         if not EMBEDDED:                         # source checkout: also copy icons + catalog
-            for name in ("xutil_icons.py",):
+            for name in ("xutil_icons.py", "xutil_omarchy_icons.py"):
                 if (src / name).exists():
                     shutil.copy2(src / name, base / name)
             shutil.copytree(src / "tabs", base / "tabs", ignore=shutil.ignore_patterns("__pycache__"))
@@ -1995,6 +2203,7 @@ def main():
     ap.add_argument("--tabs-dir", default=None, help="use an external tabs/ folder instead of the built-in catalog")
     ap.add_argument("--gui", action="store_true", help="open the graphical window")
     ap.add_argument("--gui-theme", choices=list(THEMES), default=None, help="colour theme for the window (remembered afterwards)")
+    ap.add_argument("--gui-icons", choices=("classic", "omarchy"), default=None, help="icon style for the window (remembered afterwards)")
     ap.add_argument("--install", action="store_true", help="install xutil on this computer (menu entry + 'xutil' command)")
     ap.add_argument("--uninstall-self", action="store_true", help="remove an installed xutil")
     ap.add_argument("--system", action="store_true", help="with --install/--uninstall-self: all users (/usr/local, Program Files)")
@@ -2008,7 +2217,7 @@ def main():
         return askpass()
     tabs_dir = Path(args.tabs_dir) if args.tabs_dir else (extract_embedded() if EMBEDDED else HERE / "tabs")
     if str(tabs_dir.parent) not in sys.path:
-        sys.path.insert(0, str(tabs_dir.parent))  # xutil_icons.py lives next to tabs/ (also when embedded)
+        sys.path.insert(0, str(tabs_dir.parent))  # icon modules live next to tabs/ (also when embedded)
     if args.install or args.uninstall_self:
         return install_self(args.system, remove=args.uninstall_self)
     if args.check:

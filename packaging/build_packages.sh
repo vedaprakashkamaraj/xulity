@@ -25,7 +25,7 @@ die() { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 say "Staging Linux payload for X Utility $version"
 stage="$tmp/payload"
 mkdir -p "$stage/usr/share/xutil" "$stage/usr/bin" "$stage/usr/share/applications" "$stage/usr/share/icons/hicolor/256x256/apps"
-cp -R "$here/xutil.py" "$here/xutil_icons.py" "$here/tabs" "$here/assets" "$stage/usr/share/xutil/"
+cp -R "$here/xutil.py" "$here/xutil_icons.py" "$here/xutil_omarchy_icons.py" "$here/tabs" "$here/assets" "$stage/usr/share/xutil/"
 find "$stage" -name '__pycache__' -prune -exec rm -rf {} + 2>/dev/null || true
 find "$stage/usr/share/xutil/tabs" -name '*.sh' -exec chmod 755 {} +
 cp "$here/assets/xutil.png" "$stage/usr/share/icons/hicolor/256x256/apps/xutil.png"

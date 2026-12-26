@@ -7,7 +7,8 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 files = {p.relative_to(here).as_posix(): p.read_text(encoding="utf-8")
          for p in sorted((here / "tabs").rglob("*")) if p.is_file() and "__pycache__" not in p.parts}
-files["xutil_icons.py"] = (here / "xutil_icons.py").read_text(encoding="utf-8")  # window icons, imported from the unpack dir
+for icon_module in ("xutil_icons.py", "xutil_omarchy_icons.py"):
+    files[icon_module] = (here / icon_module).read_text(encoding="utf-8")  # icon modules, imported from the unpack dir
 blob = base64.b64encode(zlib.compress(json.dumps(files).encode(), 9)).decode()
 lines = [blob[i:i + 100] for i in range(0, len(blob), 100)]
 literal = "(\n" + "\n".join(f'    "{ln}"' for ln in lines) + "\n)"
