@@ -60,6 +60,19 @@ for key in ('logo', 'firefox', 'folder', 'check', 'playdark', 'windows'):
     png = omarchy_icon_png(GRIDS[key], 32, roles, ROLES)
     assert png[:8] == b'\x89PNG\r\n\x1a\n', 'bad PNG for %s' % key
 PY
+# The launcher icon follows the saved style (or --gui-icons override).
+HOME="$tmp" XDG_CONFIG_HOME="$tmp/cfg" python3 xutil.py --app-icon "$tmp/icon-omarchy.png" --gui-icons omarchy
+HOME="$tmp" XDG_CONFIG_HOME="$tmp/cfg" python3 xutil.py --app-icon "$tmp/icon-classic.png" --gui-icons classic
+python3 - "$tmp" <<'PY'
+from pathlib import Path
+import sys
+tmp = Path(sys.argv[1])
+om = (tmp / 'icon-omarchy.png').read_bytes()
+cl = (tmp / 'icon-classic.png').read_bytes()
+assert om[:8] == cl[:8] == b'\x89PNG\r\n\x1a\n'
+assert om != cl, 'Omarchy and classic launcher icons should differ'
+assert len(om) < len(cl), 'Omarchy launcher icon should be the pixel-art PNG'
+PY
 pass 'Omarchy icon style renders'
 
 for script in install.sh uninstall.sh get.sh packaging/build_packages.sh packaging/cleanup.sh; do

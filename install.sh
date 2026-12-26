@@ -141,7 +141,7 @@ cat > "$UNINSTALL_TMP" <<UNLAUNCH
 exec sh "$APPDIR/uninstall.sh" --prefix "$PREFIX" "\$@"
 UNLAUNCH
 chmod 755 "$UNINSTALL_TMP"
-cp "$here/assets/xutil.png" "$ICON_TMP"
+"$PY" "$STAGE/xutil.py" --app-icon "$ICON_TMP" || cp "$here/assets/xutil.png" "$ICON_TMP"
 chmod 644 "$ICON_TMP"
 cat > "$DESKTOP_TMP" <<ENTRY
 [Desktop Entry]

@@ -6,7 +6,7 @@ All notable changes to X Utility are documented here. The format is based on Kee
 
 ### Added
 
-- Omarchy-style icon option for the window app: 16×16 pixel icons tinted from the active Omarchy theme palette (or the matching xutil theme on other desktops), with exact Omarchy arcade art for 17 apps. Toggle with `o`, the new sidebar row, or `--gui-icons classic|omarchy`; remembered in `~/.config/xutil/gui.json`. Default is Omarchy on Omarchy desktops and Classic everywhere else.
+- Omarchy-style icon option for the window app and the app-menu / shortcut icon: 16×16 pixel icons tinted from the active Omarchy theme palette (or the matching xutil theme on other desktops), with exact Omarchy arcade art for 17 apps. Toggle with `o`, the new sidebar row, or `--gui-icons classic|omarchy`; remembered in `~/.config/xutil/gui.json`. Default is Omarchy on Omarchy desktops and Classic everywhere else; `--app-icon PATH` writes the matching launcher PNG.
 
 ## [0.1.4] - 2026-12-15
 

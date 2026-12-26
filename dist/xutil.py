@@ -5336,6 +5336,36 @@ def save_gui_cfg(cfg):
         pass
 
 
+def preferred_icon_style(override=None):
+    """Resolve the icon style from a CLI override, saved GUI config, or desktop default."""
+    if override in ("classic", "omarchy"):
+        return override
+    saved = load_gui_cfg().get("icons")
+    return saved if saved in ("classic", "omarchy") else ("omarchy" if OMARCHY_THEME else "classic")
+
+
+def app_icon_png(size=256, style=None):
+    """PNG bytes for the app-menu / shortcut icon in the chosen style."""
+    import base64
+    if preferred_icon_style(style) == "omarchy":
+        try:
+            from xutil_omarchy_icons import GRIDS, ROLES
+            colors = omarchy_theme_colors() or theme_icon_colors(THEMES[DEFAULT_THEME])
+            roles = omarchy_icon_roles(colors) or omarchy_icon_roles(theme_icon_colors(THEMES["Aether"]))
+            if roles and "logo" in GRIDS:
+                return omarchy_icon_png(GRIDS["logo"], size, roles, ROLES)
+        except ImportError:
+            pass
+    big = HERE / "assets" / "xutil.png"
+    if big.exists():
+        return big.read_bytes()
+    try:
+        from xutil_icons import ICONS
+        return base64.b64decode(ICONS["logo"])
+    except Exception:
+        return b""
+
+
 def chips_for(task_list):
     out = []
     for tok in task_list.split():
@@ -5382,8 +5412,7 @@ def run_gui(tabs, args):
 
     cfg = load_gui_cfg()
     name = getattr(args, "gui_theme", None) or cfg.get("theme") or DEFAULT_THEME
-    ico_style = getattr(args, "gui_icons", None) or cfg.get("icons") or ("omarchy" if OMARCHY_THEME else "classic")
-    S = dict(theme=name if name in THEMES else DEFAULT_THEME, icons=ico_style if ico_style in ("classic", "omarchy") else "classic",
+    S = dict(theme=name if name in THEMES else DEFAULT_THEME, icons=preferred_icon_style(getattr(args, "gui_icons", None)),
              tab=0, focus=None, hover=None)
     sel = {}                     # id(node) -> node  (survives rebuilds)
     dry = tk.BooleanVar(value=bool(args.dry_run))
@@ -6571,6 +6600,13 @@ def install_self(system=False, remove=False):
         png = b""
     big = src / "assets" / "xutil.png"
     big_png = big.read_bytes() if big.exists() else png
+    if preferred_icon_style() == "omarchy":
+        om_png = app_icon_png(256, "omarchy")
+        sm_png = app_icon_png(64, "omarchy")
+        if om_png:
+            big_png = om_png
+        if sm_png:
+            png = sm_png
     if WINDOWS:
         ico = base / "xutil.ico"
         ico.write_bytes(png_to_ico(png))
@@ -6646,6 +6682,7 @@ def main():
     ap.add_argument("--gui", action="store_true", help="open the graphical window")
     ap.add_argument("--gui-theme", choices=list(THEMES), default=None, help="colour theme for the window (remembered afterwards)")
     ap.add_argument("--gui-icons", choices=("classic", "omarchy"), default=None, help="icon style for the window (remembered afterwards)")
+    ap.add_argument("--app-icon", metavar="PATH", default=None, help="write the app-menu/shortcut icon PNG to PATH and exit")
     ap.add_argument("--install", action="store_true", help="install xutil on this computer (menu entry + 'xutil' command)")
     ap.add_argument("--uninstall-self", action="store_true", help="remove an installed xutil")
     ap.add_argument("--system", action="store_true", help="with --install/--uninstall-self: all users (/usr/local, Program Files)")
@@ -6660,6 +6697,12 @@ def main():
     tabs_dir = Path(args.tabs_dir) if args.tabs_dir else (extract_embedded() if EMBEDDED else HERE / "tabs")
     if str(tabs_dir.parent) not in sys.path:
         sys.path.insert(0, str(tabs_dir.parent))  # icon modules live next to tabs/ (also when embedded)
+    if args.app_icon:
+        png = app_icon_png(256, getattr(args, "gui_icons", None))
+        if not png:
+            sys.exit("No app icon is available.")
+        Path(args.app_icon).write_bytes(png)
+        return 0
     if args.install or args.uninstall_self:
         return install_self(args.system, remove=args.uninstall_self)
     if args.check:
