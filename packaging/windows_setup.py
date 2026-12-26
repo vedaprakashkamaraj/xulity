@@ -26,7 +26,7 @@ APP_NAME = "X Utility"
 APP_EXE = "xutil.exe"
 SETUP_EXE = "XUtilitySetup.exe"
 UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\X Utility"
-FALLBACK_VERSION = "0.1.4"
+FALLBACK_VERSION = "0.1.5"
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
 

@@ -226,7 +226,7 @@ try {
             $pathAdded = $true
         }
 
-        $version = '0.1.4'
+        $version = '0.1.5'
         $versionFile = Join-Path $source 'VERSION'
         if (Test-Path -LiteralPath $versionFile) { $version = (Get-Content -LiteralPath $versionFile -TotalCount 1).Trim() }
         $record = [ordered]@{
